@@ -6,17 +6,17 @@
       <stop offset="100%" stop-color="#1d1035"/>
     </linearGradient>
     <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#38bdf8"/>
-      <stop offset="52%" stop-color="#a78bfa"/>
+      <stop offset="0%" stop-color="#fb7185"/>
+      <stop offset="52%" stop-color="#fde047"/>
       <stop offset="100%" stop-color="#2dd4bf"/>
     </linearGradient>
     <radialGradient id="glow1" cx="12%" cy="18%" r="45%">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.26"/>
-      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#fb7185" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#fb7185" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="glow2" cx="88%" cy="70%" r="45%">
-      <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.22"/>
-      <stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#fde047" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#fde047" stop-opacity="0"/>
     </radialGradient>
   </defs>
 
@@ -43,7 +43,7 @@
 
   <g opacity="0.26" stroke-linecap="round">
     <path d="M778 26 C818 52, 818 82, 778 108 C738 134, 738 164, 778 190 C818 216, 818 246, 778 272" fill="none" stroke="#2dd4bf" stroke-width="2.6"/>
-    <path d="M842 26 C802 52, 802 82, 842 108 C882 134, 882 164, 842 190 C802 216, 802 246, 842 272" fill="none" stroke="#38bdf8" stroke-width="2.6"/>
+    <path d="M842 26 C802 52, 802 82, 842 108 C882 134, 882 164, 842 190 C802 216, 802 246, 842 272" fill="none" stroke="#fb7185" stroke-width="2.6"/>
     <line x1="786" y1="42" x2="834" y2="42" stroke="#fde047" stroke-width="1.8"/>
     <line x1="794" y1="68" x2="826" y2="68" stroke="#a78bfa" stroke-width="1.8"/>
     <line x1="784" y1="124" x2="836" y2="124" stroke="#fde047" stroke-width="1.8"/>
@@ -57,7 +57,7 @@
   <circle class="star" cx="655" cy="96" r="1.7" fill="#6ee7b7"/>
 
   <rect x="34" y="28" width="210" height="28" rx="14" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.16)"/>
-  <text x="50" y="47" font-size="11.5" font-weight="700" fill="#fbbf24" class="mono">● COUNTDOWN CHALU HAI</text>
+  <text x="50" y="47" font-size="11.5" font-weight="700" fill="#34d399" class="mono">● CELEBRATION LIVE HAI</text>
 
   <rect x="256" y="28" width="246" height="28" rx="14" fill="rgba(45,212,191,0.12)" stroke="rgba(45,212,191,0.34)"/>
   <text x="272" y="47" font-size="11" font-weight="700" fill="#5eead4" class="mono">ZOOLOGY • PHYSICS WALLAH (PW)</text>
@@ -68,12 +68,12 @@
   <path class="ecg" d="M34 156 H200 L216 138 L232 174 L248 144 L264 156 H430 L444 142 L458 168 L472 156 H640" fill="none" stroke="#2dd4bf" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
 
   <rect x="34" y="186" width="300" height="80" rx="14" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.12)"/>
-  <text x="52" y="210" font-size="10.5" fill="#94a3b8" class="mono">12 AM IST TAK COUNTDOWN (DEC 31)</text>
-  <text x="52" y="244" font-size="24" font-weight="800" fill="#f8fafc" class="title">1h 26m</text>
+  <text x="52" y="210" font-size="10.5" fill="#94a3b8" class="mono">JANAMDIN MUBARAK &amp; HAPPY NEW YEAR 2027</text>
+  <text x="52" y="244" font-size="24" font-weight="800" fill="#f8fafc" class="title">AAJ BIRTHDAY HAI!</text>
 
   <rect x="350" y="186" width="128" height="80" rx="14" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.12)"/>
   <text x="368" y="210" font-size="10.5" fill="#94a3b8" class="mono">DIL SE WISHES</text>
-  <text x="368" y="244" font-size="26" font-weight="800" fill="#38bdf8" class="title">3</text>
+  <text x="368" y="244" font-size="26" font-weight="800" fill="#fb7185" class="title">3</text>
 
   <rect x="494" y="186" width="270" height="80" rx="14" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.12)"/>
   <text x="512" y="209" font-size="10.5" fill="#94a3b8" class="mono">LATEST • ABHIRAJ</text>
@@ -81,5 +81,5 @@
   <text x="512" y="248" font-size="12" fill="#e2e8f0" class="sans">Mahapatra…</text>
 
   <text x="34" y="302" font-size="11.5" fill="#94a3b8" class="mono">Dec 31, 2026 • GitHub Actions Se Auto-Sync • Wish add karne ke liye Issue kholo</text>
-  <text x="866" y="302" text-anchor="end" font-size="11.5" fill="#64748b" class="mono">30 Dec 2026, 10:34 pm IST</text>
+  <text x="866" y="302" text-anchor="end" font-size="11.5" fill="#64748b" class="mono">31 Dec 2026, 04:05 am IST</text>
 </svg>

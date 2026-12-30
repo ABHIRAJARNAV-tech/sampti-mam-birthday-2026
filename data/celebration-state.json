@@ -7,10 +7,10 @@
   "theme": "hinglish",
   "birthdayIso": "2026-12-31T00:00:00+05:30",
   "birthdayLabel": "31 December 2026 (IST)",
-  "mode": "countdown",
+  "mode": "birthday_live",
   "wishCount": 3,
   "hasPhoto": false,
   "photoFile": null,
   "releaseTag": null,
-  "lastUpdatedIso": "2026-12-30T17:04:45.582Z"
+  "lastUpdatedIso": "2026-12-30T22:35:05.176Z"
 }
