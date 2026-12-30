@@ -62,7 +62,7 @@ jobs:
           TOTAL: ${{ steps.parse.outputs.total }}
           REPO: ${{ github.repository }}
         run: |
-          gh issue comment "$ISSUE_NUM" --repo "$REPO" --body "$EMOJI Thank you, **$SIGNER**! Your birthday wish for **Samapti Sinha Mahapatra Ma'am** has been added to the Signature Wall (total wishes: **$TOTAL**). View the updated wall in the README and on the live site shortly!"
+          gh issue comment "$ISSUE_NUM" --repo "$REPO" --body "$EMOJI Shukriya, **$SIGNER**! Aapki wish **Samapti Sinha Mahapatra Ma'am** ki Birthday Wall pe lag chuki hai (total wishes: **$TOTAL**). Thodi hi der mein live site aur README pe dikh jayegi!"
           gh issue edit "$ISSUE_NUM" --repo "$REPO" --add-label "signed-wall" || true
           gh issue close "$ISSUE_NUM" --repo "$REPO" --reason completed
 

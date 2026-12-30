@@ -41,7 +41,6 @@
   <rect width="900" height="330" rx="22" fill="url(#glow2)"/>
   <rect x="1" y="1" width="898" height="328" rx="21" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="1.5"/>
 
-  <!-- Decorative DNA Double Helix (Zoology motif) -->
   <g opacity="0.26" stroke-linecap="round">
     <path d="M778 26 C818 52, 818 82, 778 108 C738 134, 738 164, 778 190 C818 216, 818 246, 778 272" fill="none" stroke="#2dd4bf" stroke-width="2.6"/>
     <path d="M842 26 C802 52, 802 82, 842 108 C882 134, 882 164, 842 190 C802 216, 802 246, 842 272" fill="none" stroke="#38bdf8" stroke-width="2.6"/>
@@ -57,35 +56,30 @@
   <circle class="star-b" cx="732" cy="80" r="1.8" fill="#f9a8d4"/>
   <circle class="star" cx="655" cy="96" r="1.7" fill="#6ee7b7"/>
 
-  <!-- Status Pill & Subject Badge -->
-  <rect x="34" y="28" width="194" height="28" rx="14" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.16)"/>
-  <text x="50" y="47" font-size="11.5" font-weight="700" fill="#fbbf24" class="mono">● COUNTDOWN ACTIVE</text>
+  <rect x="34" y="28" width="210" height="28" rx="14" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.16)"/>
+  <text x="50" y="47" font-size="11.5" font-weight="700" fill="#fbbf24" class="mono">● COUNTDOWN CHALU HAI</text>
 
-  <rect x="240" y="28" width="246" height="28" rx="14" fill="rgba(45,212,191,0.12)" stroke="rgba(45,212,191,0.34)"/>
-  <text x="256" y="47" font-size="11" font-weight="700" fill="#5eead4" class="mono">ZOOLOGY • PHYSICS WALLAH (PW)</text>
+  <rect x="256" y="28" width="246" height="28" rx="14" fill="rgba(45,212,191,0.12)" stroke="rgba(45,212,191,0.34)"/>
+  <text x="272" y="47" font-size="11" font-weight="700" fill="#5eead4" class="mono">ZOOLOGY • PHYSICS WALLAH (PW)</text>
 
-  <!-- Main Heading -->
-  <text x="34" y="100" font-size="33" fill="url(#titleGrad)" class="title">Happy Birthday, Samapti Sinha Mahapatra! 🎂</text>
-  <text x="34" y="128" font-size="14" fill="#cbd5e1" class="sans">"Strong basics + clear understanding = real confidence in studies."</text>
+  <text x="34" y="100" font-size="31" fill="url(#titleGrad)" class="title">Janamdin Mubarak, Samapti Ma'am! 🎂</text>
+  <text x="34" y="128" font-size="14" fill="#cbd5e1" class="sans">Samapti Sinha Mahapatra • "Strong basics + clear understanding = asli confidence!"</text>
 
-  <!-- Animated ECG Pulse -->
   <path class="ecg" d="M34 156 H200 L216 138 L232 174 L248 144 L264 156 H430 L444 142 L458 168 L472 156 H640" fill="none" stroke="#2dd4bf" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
 
-  <!-- Stat Cards -->
   <rect x="34" y="186" width="300" height="80" rx="14" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.12)"/>
-  <text x="52" y="210" font-size="10.5" fill="#94a3b8" class="mono">COUNTDOWN TO MIDNIGHT IST (DEC 31)</text>
-  <text x="52" y="244" font-size="24" font-weight="800" fill="#f8fafc" class="title">1h 45m</text>
+  <text x="52" y="210" font-size="10.5" fill="#94a3b8" class="mono">12 AM IST TAK COUNTDOWN (DEC 31)</text>
+  <text x="52" y="244" font-size="24" font-weight="800" fill="#f8fafc" class="title">1h 26m</text>
 
   <rect x="350" y="186" width="128" height="80" rx="14" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.12)"/>
-  <text x="368" y="210" font-size="10.5" fill="#94a3b8" class="mono">WISHES</text>
+  <text x="368" y="210" font-size="10.5" fill="#94a3b8" class="mono">DIL SE WISHES</text>
   <text x="368" y="244" font-size="26" font-weight="800" fill="#38bdf8" class="title">3</text>
 
   <rect x="494" y="186" width="270" height="80" rx="14" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.12)"/>
   <text x="512" y="209" font-size="10.5" fill="#94a3b8" class="mono">LATEST • ABHIRAJ</text>
-  <text x="512" y="230" font-size="12" fill="#e2e8f0" class="sans">🎂 &quot;Happy Birthday, Samapti Sinha Mahapatra</text>
-  <text x="512" y="248" font-size="12" fill="#e2e8f0" class="sans">Ma&#39;am!…</text>
+  <text x="512" y="230" font-size="12" fill="#e2e8f0" class="sans">🎂 &quot;Janamdin Mubarak ho, Samapti Sinha</text>
+  <text x="512" y="248" font-size="12" fill="#e2e8f0" class="sans">Mahapatra…</text>
 
-  <!-- Footer -->
-  <text x="34" y="302" font-size="11.5" fill="#94a3b8" class="mono">Dec 31, 2026 • Auto-synced via GitHub Actions • Open an Issue to sign the wall</text>
-  <text x="866" y="302" text-anchor="end" font-size="11.5" fill="#64748b" class="mono">30 Dec 2026, 10:15 pm IST</text>
+  <text x="34" y="302" font-size="11.5" fill="#94a3b8" class="mono">Dec 31, 2026 • GitHub Actions Se Auto-Sync • Wish add karne ke liye Issue kholo</text>
+  <text x="866" y="302" text-anchor="end" font-size="11.5" fill="#64748b" class="mono">30 Dec 2026, 10:34 pm IST</text>
 </svg>

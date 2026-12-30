@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Happy Birthday, Samapti Sinha Mahapatra Ma'am! — Zoology | PW</title>
-  <meta name="description" content="Automated Dec 31 birthday tribute for Samapti Sinha Mahapatra (Zoology, Physics Wallah) with blowable birthday cake, PNG poster studio, Zoology flashcards, quiz, and Signature Wall." />
+  <title>Janamdin Mubarak Ho, Samapti Sinha Mahapatra Ma'am! — Zoology | PW</title>
+  <meta name="description" content="Samapti Sinha Mahapatra Ma'am (Zoology, Physics Wallah) ke liye Hinglish Dec 31 birthday tribute — cake, PNG poster studio, Zoology flashcards, quiz aur Dil Ki Wall." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23090e1f'/%3E%3Ctext x='32' y='43' font-size='34' text-anchor='middle'%3E%F0%9F%8E%82%3C/text%3E%3C/svg%3E" />
   <style>
     :root {
       --bg: #090e1f;
-      --bg-grad: radial-gradient(circle at 10% 8%, rgba(251, 113, 133, 0.16), transparent 36%), radial-gradient(circle at 88% 10%, rgba(167, 139, 250, 0.16), transparent 38%), radial-gradient(circle at 50% 94%, rgba(45, 212, 191, 0.12), transparent 40%);
+      --bg-grad: radial-gradient(circle at 10% 8%, rgba(251, 113, 133, 0.17), transparent 36%), radial-gradient(circle at 88% 10%, rgba(167, 139, 250, 0.17), transparent 38%), radial-gradient(circle at 50% 94%, rgba(45, 212, 191, 0.13), transparent 40%);
       --card: rgba(17, 23, 49, 0.88);
       --surface: rgba(12, 19, 38, 0.78);
       --border: rgba(255, 255, 255, 0.13);
@@ -26,7 +26,7 @@
     }
     html[data-theme="light"] {
       --bg: #fdf8f6;
-      --bg-grad: radial-gradient(circle at 10% 8%, rgba(225, 29, 72, 0.08), transparent 38%), radial-gradient(circle at 88% 10%, rgba(124, 58, 237, 0.09), transparent 38%), radial-gradient(circle at 50% 94%, rgba(13, 148, 136, 0.07), transparent 40%);
+      --bg-grad: radial-gradient(circle at 10% 8%, rgba(225, 29, 72, 0.09), transparent 38%), radial-gradient(circle at 88% 10%, rgba(124, 58, 237, 0.09), transparent 38%), radial-gradient(circle at 50% 94%, rgba(13, 148, 136, 0.07), transparent 40%);
       --card: rgba(255, 255, 255, 0.94);
       --surface: rgba(248, 250, 252, 0.96);
       --border: rgba(15, 23, 42, 0.12);
@@ -127,6 +127,10 @@
       border-color: transparent;
     }
     .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 10px; }
+    .lang-pill {
+      border-color: color-mix(in srgb, var(--gold) 50%, var(--border));
+      color: var(--gold);
+    }
     .hero-grid {
       display: grid;
       grid-template-columns: 148px 1fr;
@@ -169,8 +173,8 @@
     }
     h1 {
       margin: 8px 0 6px;
-      font-size: clamp(25px, 4.2vw, 36px);
-      line-height: 1.14;
+      font-size: clamp(24px, 4.2vw, 35px);
+      line-height: 1.16;
       background: linear-gradient(90deg, var(--primary), var(--accent), var(--teal));
       -webkit-background-clip: text;
       background-clip: text;
@@ -227,7 +231,6 @@
     @media (max-width: 780px) { .grid-3 { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 580px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
 
-    /* Interactive Birthday Cake */
     .cake-stage {
       display: flex;
       flex-direction: column;
@@ -291,7 +294,6 @@
       border-radius: 14px 14px 6px 6px;
       background: linear-gradient(180deg, #fbcfe8 0%, #f472b6 30%, #e11d48 100%);
       border: 2px solid rgba(255,255,255,0.25);
-      position: relative;
       margin: -2px auto 0;
     }
     .cake-tier-bot {
@@ -309,15 +311,8 @@
       color: #fff;
       margin: -2px auto 0;
     }
-    .cake-plate {
-      width: 274px;
-      height: 10px;
-      border-radius: 999px;
-      background: rgba(255,255,255,0.22);
-      margin: 0 auto;
-    }
+    .cake-plate { width: 274px; height: 10px; border-radius: 999px; background: rgba(255,255,255,0.22); margin: 0 auto; }
 
-    /* Flip Cards */
     .flip-stage { perspective: 1000px; cursor: pointer; }
     .flip-inner {
       position: relative;
@@ -344,9 +339,8 @@
       gap: 8px;
     }
     .flip-back { transform: rotateY(180deg); border-color: var(--teal); }
-    .bio-card { height: 175px; }
+    .bio-card { height: 180px; }
 
-    /* Form Controls */
     input[type="text"], input[type="search"], textarea, select {
       width: 100%;
       font: inherit;
@@ -371,21 +365,9 @@
       justify-content: space-between;
       gap: 10px;
     }
-    .pill {
-      font-size: 11px;
-      padding: 2px 8px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      color: var(--muted);
-      text-decoration: none;
-    }
-    .filter-pill.active {
-      background: var(--teal);
-      color: #062824;
-      border-color: var(--teal);
-    }
+    .pill { font-size: 11px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); text-decoration: none; }
+    .filter-pill.active { background: var(--teal); color: #062824; border-color: var(--teal); }
 
-    /* Poster Studio Canvas */
     #posterCanvas {
       width: 100%;
       max-width: 340px;
@@ -397,7 +379,6 @@
       margin: 0 auto;
     }
 
-    /* Quiz */
     .quiz-progress {
       width: 100%;
       height: 8px;
@@ -472,10 +453,11 @@
   <div class="wrap">
     <!-- Top Utility Bar -->
     <div class="topbar">
-      <div class="badge"><span id="modeDot" class="dot"></span><span id="modeText">Syncing celebration state…</span></div>
+      <div class="badge"><span id="modeDot" class="dot"></span><span id="modeText">Sync ho raha hai…</span></div>
       <div style="display:flex; gap:6px; flex-wrap:wrap;">
-        <button id="previewLiveBtn" class="btn-sm" type="button">🎆 Preview Dec 31</button>
-        <button id="soundToggle" class="btn-sm" type="button">🔇 Sound Off</button>
+        <button id="langToggle" class="btn-sm lang-pill" type="button">🇮🇳 Hinglish</button>
+        <button id="previewLiveBtn" class="btn-sm" type="button">🎆 Dec 31 Preview</button>
+        <button id="soundToggle" class="btn-sm" type="button">🔇 Sound Band</button>
         <button id="themeToggle" class="btn-sm" type="button">☀️ Theme</button>
       </div>
     </div>
@@ -485,28 +467,28 @@
       <div class="hero-grid">
         <div class="portrait-wrap">
           <img id="heroPortrait" class="portrait-img" src="./assets/zoology-emblem.svg" alt="Samapti Sinha Mahapatra portrait or Zoology crest" />
-          <button id="uploadPhotoBtn" type="button" class="photo-btn" title="Add Ma'am's photo from your device (stays local in your browser!)" aria-label="Add photo">📷</button>
+          <button id="uploadPhotoBtn" type="button" class="photo-btn" title="Photo lagao (sirf aapke browser mein safe rahegi!)" aria-label="Add photo">📷</button>
         </div>
 
         <div style="min-width:0; width:100%;">
           <div class="hero-badges">
             <span class="badge badge-teal">🧬 Zoology • Physics Wallah (PW)</span>
-            <span class="badge">📅 Dec 31, 2026 • IST</span>
+            <span class="badge">📅 31 Dec 2026 • IST</span>
           </div>
-          <h1>Happy Birthday, Samapti Sinha Mahapatra Ma'am!</h1>
-          <p class="quote">"Strong basics + clear understanding = real confidence in studies."</p>
+          <h1 id="heroTitle">Janamdin Mubarak Ho, Samapti Sinha Mahapatra Ma'am!</h1>
+          <p id="heroQuote" class="quote">"Strong basics + clear understanding = asli confidence!"</p>
 
           <div class="hero-actions" style="margin-bottom:10px;">
-            <button id="confettiBtn" type="button" class="btn-primary">🎊 Pop Fireworks</button>
-            <button id="openCardBtn" type="button">💌 Flip Wish Card</button>
-            <button id="jumpSignBtn" type="button">✍️ Write a Wish</button>
+            <button id="confettiBtn" type="button" class="btn-primary">🎊 Patakhe Phodo</button>
+            <button id="openCardBtn" type="button">💌 Card Kholo</button>
+            <button id="jumpSignBtn" type="button">✍️ Wish Likho</button>
           </div>
 
           <div class="hero-links" style="font-size:12px;">
             <a class="btn-link btn-sm" href="https://store.pw.live/pages/samapti-sinha-mam" target="_blank" rel="noopener">PW Store ↗</a>
             <a class="btn-link btn-sm" href="https://www.youtube.com/@samaptisinhamahapatra123" target="_blank" rel="noopener">YouTube ↗</a>
             <a class="btn-link btn-sm" href="https://github.com/ABHIRAJARNAV-tech/sampti-mam-birthday-2026" target="_blank" rel="noopener">GitHub Repo ↗</a>
-            <button id="heartEggBtn" type="button" class="btn-sm" title="Secret Zoology ECG Easter Egg">
+            <button id="heartEggBtn" type="button" class="btn-sm" title="Secret ECG Surprise">
               ❤️
               <svg width="62" height="16" viewBox="0 0 62 16" fill="none" aria-hidden="true">
                 <path class="ecg-path" d="M1 9H16L21 2L26 14L31 6L35 9H46L50 4L54 12L58 9H61" stroke="var(--teal)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -517,27 +499,27 @@
       </div>
 
       <div class="countdown-grid">
-        <div class="cd-box"><div id="cdDays" class="cd-num">00</div><div class="cd-lbl">Days</div></div>
-        <div class="cd-box"><div id="cdHours" class="cd-num">00</div><div class="cd-lbl">Hours</div></div>
-        <div class="cd-box"><div id="cdMins" class="cd-num">00</div><div class="cd-lbl">Minutes</div></div>
-        <div class="cd-box"><div id="cdSecs" class="cd-num">00</div><div class="cd-lbl">Seconds</div></div>
+        <div class="cd-box"><div id="cdDays" class="cd-num">00</div><div id="lblDays" class="cd-lbl">Din</div></div>
+        <div class="cd-box"><div id="cdHours" class="cd-num">00</div><div id="lblHours" class="cd-lbl">Ghante</div></div>
+        <div class="cd-box"><div id="cdMins" class="cd-num">00</div><div id="lblMins" class="cd-lbl">Minute</div></div>
+        <div class="cd-box"><div id="cdSecs" class="cd-num">00</div><div id="lblSecs" class="cd-lbl">Second</div></div>
       </div>
     </section>
 
     <!-- Navigation Tabs -->
     <nav class="tabs" role="tablist" aria-label="Birthday Tribute Sections">
-      <button type="button" role="tab" aria-selected="true" data-tab="cake" class="tab-btn">🎂 Cake &amp; Wishes</button>
-      <button type="button" role="tab" aria-selected="false" data-tab="wall" class="tab-btn">💌 Signature Wall (<span id="wallCount">0</span>)</button>
-      <button type="button" role="tab" aria-selected="false" data-tab="poster" class="tab-btn">🖼️ Poster Studio (PNG)</button>
-      <button type="button" role="tab" aria-selected="false" data-tab="bio" class="tab-btn">🧬 Zoology Notes</button>
-      <button type="button" role="tab" aria-selected="false" data-tab="quiz" class="tab-btn">🧠 Fun Quiz</button>
+      <button id="tabBtnCake" type="button" role="tab" aria-selected="true" data-tab="cake" class="tab-btn">🎂 Cake &amp; Photo</button>
+      <button id="tabBtnWall" type="button" role="tab" aria-selected="false" data-tab="wall" class="tab-btn">💌 <span id="tabWallTxt">Dil Ki Wall</span> (<span id="wallCount">0</span>)</button>
+      <button id="tabBtnPoster" type="button" role="tab" aria-selected="false" data-tab="poster" class="tab-btn">🖼️ Poster Studio (PNG)</button>
+      <button id="tabBtnBio" type="button" role="tab" aria-selected="false" data-tab="bio" class="tab-btn">🧬 Zoology Notes</button>
+      <button id="tabBtnQuiz" type="button" role="tab" aria-selected="false" data-tab="quiz" class="tab-btn">🧠 Masti Quiz</button>
     </nav>
 
-    <!-- TAB 1: CAKE & PHOTO SETUP -->
+    <!-- TAB 1: CAKE & PHOTO -->
     <section id="panel-cake" class="card panel" role="tabpanel">
       <div class="grid-2" style="align-items:center;">
         <div class="cake-stage">
-          <div style="font-size:13px; color:var(--muted);" id="cakeStatus">Tap each candle — or blow them all out at once!</div>
+          <div style="font-size:13px; color:var(--muted);" id="cakeStatus">Har mom batti pe tap karo — ya ek saath sab bujha do!</div>
           <div>
             <div class="candles" id="candlesRow">
               <button type="button" class="candle" aria-label="Candle 1"><span class="flame"></span></button>
@@ -547,29 +529,29 @@
               <button type="button" class="candle" aria-label="Candle 5"><span class="flame"></span></button>
             </div>
             <div class="cake-tier-top"></div>
-            <div class="cake-tier-bot">SAMAPTI MA'AM • DEC 31</div>
+            <div class="cake-tier-bot">SAMAPTI MA'AM • 31 DEC</div>
             <div class="cake-plate"></div>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
-            <button id="blowAllBtn" type="button" class="btn-primary btn-sm">💨 Blow Out &amp; Make a Wish</button>
-            <button id="relightBtn" type="button" class="btn-sm">🔥 Relight</button>
-            <button id="playTuneBtn" type="button" class="btn-sm">🎵 Play Birthday Tune</button>
+            <button id="blowAllBtn" type="button" class="btn-primary btn-sm">💨 Bujhao &amp; Wish Maango</button>
+            <button id="relightBtn" type="button" class="btn-sm">🔥 Phir Jalao</button>
+            <button id="playTuneBtn" type="button" class="btn-sm">🎵 Tune Bajao</button>
           </div>
         </div>
 
         <div style="display:flex; flex-direction:column; gap:12px;">
-          <h2 style="margin:0; font-size:20px;">Super Easy Photo &amp; Sharing</h2>
-          <p style="margin:0; font-size:13.5px; color:var(--muted);">
-            Because Instagram blocks automated photo downloads, we made adding Ma'am's photo effortless in <strong>two ways</strong>:
+          <h2 id="photoHeading" style="margin:0; font-size:20px;">Photo Lagao &amp; Share Karo (Bilkul Easy!)</h2>
+          <p id="photoIntro" style="margin:0; font-size:13.5px; color:var(--muted);">
+            Instagram directly photo download nahi karne deta, isliye humne <strong>2 sabse aasaan tarike</strong> banaye hain:
           </p>
-          <div style="background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:13px; font-size:13px; display:flex; flex-direction:column; gap:8px;">
-            <div><strong>Option A (Instant):</strong> Tap <strong>📷 Add Photo</strong> on the portrait above (or below) to pick any screenshot/photo from your phone. It stays private in your browser and appears on the <strong>1080×1350 PNG Poster</strong> too!</div>
-            <div><strong>Option B (Permanent for Everyone):</strong> Upload a photo named <code>assets/maam-photo.jpg</code> to the GitHub repo — GitHub Actions detects &amp; deploys it automatically!</div>
+          <div id="photoOptions" style="background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:13px; font-size:13px; display:flex; flex-direction:column; gap:8px;">
+            <div><strong>Option A (Turant):</strong> Upar <strong>📷</strong> button dabaake phone ya laptop se koi bhi photo/screenshot chuno — turant Portrait aur <strong>PNG Poster</strong> pe dikhegi!</div>
+            <div><strong>Option B (Sabke Liye Permanent):</strong> GitHub repo ke <code>assets/</code> folder mein <code>maam-photo.jpg</code> upload kar do — bot apne aap sabko dikha dega!</div>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button id="uploadPhotoBtn2" type="button" class="btn-sm btn-primary">📷 Choose Photo Now</button>
-            <button id="nativeShareBtn" type="button" class="btn-sm">📲 Share Link</button>
-            <button id="copyWaBtn" type="button" class="btn-sm">💬 Copy WhatsApp Wish</button>
+            <button id="uploadPhotoBtn2" type="button" class="btn-sm btn-primary">📷 Abhi Photo Chuno</button>
+            <button id="nativeShareBtn" type="button" class="btn-sm">📲 Link Share Karo</button>
+            <button id="copyWaBtn" type="button" class="btn-sm">💬 WhatsApp Wish Copy</button>
           </div>
         </div>
       </div>
@@ -577,32 +559,29 @@
 
     <!-- TAB 2: SIGNATURE WALL -->
     <section id="panel-wall" class="card panel hidden" role="tabpanel">
-      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
-        <div>
-          <h2 style="margin:0 0 3px; font-size:20px;">Signature Wall</h2>
-          <p style="margin:0; font-size:13px; color:var(--muted);">Post instantly on your screen (no login), OR click once to submit permanently via GitHub Issues!</p>
-        </div>
+      <div style="margin-bottom:14px;">
+        <h2 id="wallHeading" style="margin:0 0 3px; font-size:20px;">Dil Ki Wall (Birthday Wishes)</h2>
+        <p id="wallSub" style="margin:0; font-size:13px; color:var(--muted);">Bina login turant screen pe lagao, ya 1 click mein GitHub wall pe hamesha ke liye save karo!</p>
       </div>
 
-      <!-- Inline Easy Composer -->
       <form id="wishForm" style="background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:14px; margin-bottom:16px; display:flex; flex-direction:column; gap:10px;">
         <div class="grid-2">
           <div>
-            <label for="wName">Your Name</label>
+            <label id="lblName" for="wName">Aapka Naam</label>
             <input id="wName" type="text" maxlength="40" required placeholder="e.g. Abhiraj" />
           </div>
           <div>
-            <label for="wBatch">Batch / Class (optional)</label>
+            <label id="lblBatch" for="wBatch">Batch / Class (optional)</label>
             <input id="wBatch" type="text" maxlength="45" placeholder="e.g. Arjuna NEET / Yakeen / Class 12" />
           </div>
         </div>
         <div>
-          <label for="wMsg">Your Birthday Wish</label>
-          <textarea id="wMsg" rows="2" maxlength="280" required placeholder="Happy Birthday, Samapti Sinha Mahapatra Ma'am! Thank you for making Zoology so easy!"></textarea>
+          <label id="lblMsg" for="wMsg">Dil Ki Baat / Birthday Wish</label>
+          <textarea id="wMsg" rows="2" maxlength="280" required placeholder="Janamdin Mubarak ho, Samapti Ma'am! Aapki classes se Zoology bahut aasaan lagti hai!"></textarea>
         </div>
         <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
           <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
-            <span style="font-size:12px; color:var(--muted);">Sticker:</span>
+            <span id="lblSticker" style="font-size:12px; color:var(--muted);">Sticker:</span>
             <button type="button" class="btn-sm sticker-pick" data-emoji="🎂" data-opt="🎂 Cake" style="border-color:var(--primary);">🎂</button>
             <button type="button" class="btn-sm sticker-pick" data-emoji="❤️" data-opt="❤️ Heart">❤️</button>
             <button type="button" class="btn-sm sticker-pick" data-emoji="🩺" data-opt="🩺 Stethoscope">🩺</button>
@@ -611,16 +590,15 @@
             <button type="button" class="btn-sm sticker-pick" data-emoji="✨" data-opt="✨ Sparkles">✨</button>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="submit" class="btn-sm">⚡ Post Here Instantly</button>
-            <button id="postGithubBtn" type="button" class="btn-sm btn-primary">🚀 Post Forever (GitHub)</button>
+            <button id="postLocalBtn" type="submit" class="btn-sm">⚡ Yahan Turant Lagao</button>
+            <button id="postGithubBtn" type="button" class="btn-sm btn-primary">🚀 GitHub Wall Pe Save</button>
           </div>
         </div>
       </form>
 
-      <!-- Search & Filter -->
       <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:14px;">
-        <input id="wallSearch" type="search" placeholder="Search wishes…" style="max-width:240px; padding:7px 12px; font-size:13px;" />
-        <button type="button" class="btn-sm filter-pill active" data-filter="all">All</button>
+        <input id="wallSearch" type="search" placeholder="Wish search karo…" style="max-width:240px; padding:7px 12px; font-size:13px;" />
+        <button id="filterAll" type="button" class="btn-sm filter-pill active" data-filter="all">Sab</button>
         <button type="button" class="btn-sm filter-pill" data-filter="arjuna">Arjuna</button>
         <button type="button" class="btn-sm filter-pill" data-filter="lakshya">Lakshya</button>
         <button type="button" class="btn-sm filter-pill" data-filter="yakeen">Yakeen</button>
@@ -635,11 +613,11 @@
       <div class="grid-2" style="align-items:start;">
         <div style="display:flex; flex-direction:column; gap:12px;">
           <div>
-            <h2 style="margin:0 0 4px; font-size:20px;">Birthday Poster Studio (1080×1350 PNG)</h2>
-            <p style="margin:0; font-size:13px; color:var(--muted);">Create an Instagram/WhatsApp-ready birthday card with Ma'am's photo &amp; your personal wish.</p>
+            <h2 id="posterHeading" style="margin:0 0 4px; font-size:20px;">Birthday Poster Studio (1080×1350 PNG)</h2>
+            <p id="posterSub" style="margin:0; font-size:13px; color:var(--muted);">Instagram Story ya WhatsApp Status ke liye Mast HD Poster 1 click mein banao aur download karo!</p>
           </div>
           <div>
-            <label for="posterTheme">Color Theme</label>
+            <label id="lblTheme" for="posterTheme">Color Theme Chuno</label>
             <select id="posterTheme">
               <option value="nebula">Nebula PW (Indigo • Rose • Teal)</option>
               <option value="rosegold">Rose Gold Celebration</option>
@@ -647,20 +625,19 @@
             </select>
           </div>
           <div>
-            <label for="posterFrom">From (Your Name / Batch)</label>
+            <label id="lblFrom" for="posterFrom">Kisne Bheja (Naam / Batch)</label>
             <input id="posterFrom" type="text" maxlength="48" value="Abhiraj • NEET 2028" />
           </div>
           <div>
-            <label for="posterWish">Wish Message on Poster</label>
-            <textarea id="posterWish" rows="3" maxlength="190">Happy Birthday, Samapti Sinha Mahapatra Ma'am! Thank you for making Zoology simple, inspiring, and unforgettable. Wishing you a brilliant 2027!</textarea>
+            <label id="lblPosterWish" for="posterWish">Poster Pe Wish Message</label>
+            <textarea id="posterWish" rows="3" maxlength="190">Janamdin Mubarak ho, Samapti Sinha Mahapatra Ma'am! Aapne Zoology ko itna aasaan aur yaadgaar bana diya. 2027 sabse best rahe!</textarea>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button id="posterPhotoBtn" type="button" class="btn-sm">📷 Change Photo</button>
-            <button id="downloadPngBtn" type="button" class="btn-primary">⬇️ Download PNG Poster</button>
+            <button id="posterPhotoBtn" type="button" class="btn-sm">📷 Photo Badlo</button>
+            <button id="downloadPngBtn" type="button" class="btn-primary">⬇️ PNG Poster Download</button>
           </div>
-          <p style="margin:0; font-size:12px; color:var(--muted);">Tip: Tap <strong>Download PNG Poster</strong> to save directly to your gallery for Instagram Stories or WhatsApp Status!</p>
+          <p id="posterTip" style="margin:0; font-size:12px; color:var(--muted);">Tip: Seedha download karke WhatsApp Status ya Insta Story pe laga do!</p>
         </div>
-
         <div>
           <canvas id="posterCanvas" width="1080" height="1350" aria-label="Live downloadable birthday poster preview"></canvas>
         </div>
@@ -669,8 +646,8 @@
 
     <!-- TAB 4: ZOOLOGY THANK YOU FLASHCARDS -->
     <section id="panel-bio" class="card panel hidden" role="tabpanel">
-      <h2 style="margin:0 0 4px; font-size:20px;">Zoology "Thank You" Flashcards</h2>
-      <p style="margin:0 0 16px; font-size:13px; color:var(--muted);">Tap any card to flip it — every chapter connects back to why students love Samapti Ma'am's classes!</p>
+      <h2 id="bioHeading" style="margin:0 0 4px; font-size:20px;">Zoology "Thank You" Flashcards</h2>
+      <p id="bioSub" style="margin:0 0 16px; font-size:13px; color:var(--muted);">Kisi bhi card pe tap karo — har chapter mein Ma'am ke liye ek pyara sa Thank You hai!</p>
       <div class="grid-3" id="bioGrid"></div>
     </section>
 
@@ -678,8 +655,8 @@
     <section id="panel-quiz" class="card panel hidden" role="tabpanel">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
         <div>
-          <h2 style="margin:0 0 3px; font-size:20px;">Samapti Ma'am × Zoology Quiz</h2>
-          <p style="margin:0; font-size:13px; color:var(--muted);">5 quick, joyful questions — celebrate full marks with confetti!</p>
+          <h2 id="quizHeading" style="margin:0 0 3px; font-size:20px;">Samapti Ma'am × Zoology Masti Quiz</h2>
+          <p id="quizSub" style="margin:0; font-size:13px; color:var(--muted);">5 mast sawaal — full marks laake patakhe phodo!</p>
         </div>
         <div id="quizBadge" class="badge">Q 1 / 5 • Score 0</div>
       </div>
@@ -687,8 +664,8 @@
       <div id="quizBody"></div>
     </section>
 
-    <footer>
-      Made for <strong>Samapti Sinha Mahapatra</strong> (Zoology • PW) • Powered by <a href="https://github.com/ABHIRAJARNAV-tech/sampti-mam-birthday-2026" target="_blank" rel="noopener">GitHub Actions &amp; Pages</a>
+    <footer id="footerTxt">
+      Dil se banaya gaya <strong>Samapti Sinha Mahapatra Ma'am</strong> (Zoology • PW) ke liye • Powered by <a href="https://github.com/ABHIRAJARNAV-tech/sampti-mam-birthday-2026" target="_blank" rel="noopener">GitHub Actions &amp; Pages</a>
     </footer>
   </div>
 
@@ -696,22 +673,22 @@
   <div id="cardModal" class="modal-bg" role="dialog" aria-modal="true" aria-label="Birthday Wish Card">
     <div style="width:100%; max-width:440px; display:flex; flex-direction:column; gap:10px;">
       <div style="display:flex; justify-content:flex-end;">
-        <button id="closeCardBtn" type="button" class="btn-sm">Close ✕</button>
+        <button id="closeCardBtn" type="button" class="btn-sm">Band Karo ✕</button>
       </div>
-      <div id="flipStage" class="flip-stage" role="button" tabindex="0" style="height:310px;">
+      <div id="flipStage" class="flip-stage" role="button" tabindex="0" style="height:316px;">
         <div id="flipInner" class="flip-inner">
           <div class="flip-face">
             <img id="modalPortrait" src="./assets/zoology-emblem.svg" alt="Portrait" style="width:86px; height:86px; border-radius:50%; object-fit:cover; border:2px solid var(--gold);" />
             <h3 style="margin:4px 0 0; font-size:21px;">Samapti Sinha Mahapatra</h3>
             <p style="margin:0; color:var(--teal); font-size:12.5px; font-weight:700;">ZOOLOGY • PHYSICS WALLAH (PW)</p>
-            <span class="badge" style="color:var(--primary); border-color:var(--primary); margin-top:6px;">Tap card to open ✨</span>
+            <span id="modalHint" class="badge" style="color:var(--primary); border-color:var(--primary); margin-top:6px;">Card pe tap karke kholo ✨</span>
           </div>
           <div class="flip-face flip-back" style="justify-content:space-between; padding:26px;">
-            <div style="font-size:12px; font-weight:700; letter-spacing:1.4px; color:var(--primary); text-transform:uppercase;">Happy Birthday • Dec 31, 2026</div>
-            <p style="margin:0; font-size:15px; line-height:1.6;">
-              Wishing you good health, boundless joy, and another year of inspiring thousands of future doctors. Thank you for turning tough Zoology chapters into our favorite part of the day!
+            <div id="modalBackTop" style="font-size:12px; font-weight:700; letter-spacing:1.4px; color:var(--primary); text-transform:uppercase;">Janamdin Mubarak • 31 Dec 2026</div>
+            <p id="modalBackMsg" style="margin:0; font-size:15px; line-height:1.6;">
+              Aapko acchi sehat, behisaab khushiyan, aur aise hi hazaron future doctors ko inspire karne ka ek aur shandaar saal mubarak! Tough Zoology chapters ko humara favorite subject banane ke liye dil se shukriya, Ma'am!
             </p>
-            <div style="font-size:12px; color:var(--muted);">"Strong basics + clear understanding = real confidence." ❤️</div>
+            <div id="modalBackFoot" style="font-size:12px; color:var(--muted);">"Strong basics + clear understanding = asli confidence." ❤️</div>
           </div>
         </div>
       </div>
@@ -725,9 +702,167 @@
     const BIRTHDAY_MS = new Date('2026-12-31T00:00:00+05:30').getTime();
     const LOCAL_KEY = 'samapti_mam_local_wishes_v2';
     const FALLBACK_WISHES = [
-      { id: 'f1', name: 'Abhiraj', tag: 'Creator • NEET 2028', emoji: '🎂', message: "Happy Birthday, Samapti Sinha Mahapatra Ma'am! Thank you for making Zoology simple, logical, and genuinely fun to learn.", sample: false }
+      { id: 'f1', name: 'Abhiraj', tag: 'Creator • NEET 2028', emoji: '🎂', message: "Janamdin Mubarak ho, Samapti Sinha Mahapatra Ma'am! Aapne Zoology ko itna aasaan aur mazedar bana diya!", sample: false }
     ];
 
+    const I18N = {
+      hi: {
+        langBtn: '🇮🇳 Hinglish',
+        title: "Janamdin Mubarak Ho, Samapti Sinha Mahapatra Ma'am!",
+        quote: '"Strong basics + clear understanding = asli confidence!"',
+        confettiBtn: '🎊 Patakhe Phodo',
+        openCardBtn: '💌 Card Kholo',
+        jumpSignBtn: '✍️ Wish Likho',
+        previewOn: '⏳ Countdown Pe Wapas',
+        previewOff: '🎆 Dec 31 Preview',
+        soundOn: '🔊 Sound Chalu',
+        soundOff: '🔇 Sound Band',
+        cdDays: 'Din', cdHours: 'Ghante', cdMins: 'Minute', cdSecs: 'Second',
+        tabCake: '🎂 Cake & Photo',
+        tabWall: 'Dil Ki Wall',
+        tabPoster: '🖼️ Poster Studio (PNG)',
+        tabBio: '🧬 Zoology Notes',
+        tabQuiz: '🧠 Masti Quiz',
+        cakeIdle: 'Har mom batti pe tap karo — ya ek saath sab bujha do!',
+        cakeDone: "🎉 Wish maango! Janamdin Mubarak ho, Samapti Sinha Mahapatra Ma'am!",
+        cakeRelit: 'Mom batti phir jal gayi — ek aur wish maango! 🔥',
+        blowBtn: '💨 Bujhao & Wish Maango',
+        relightBtn: '🔥 Phir Jalao',
+        tuneBtn: '🎵 Tune Bajao',
+        photoHeading: 'Photo Lagao & Share Karo (Bilkul Easy!)',
+        photoIntro: 'Instagram directly photo download nahi karne deta, isliye humne <strong>2 sabse aasaan tarike</strong> banaye hain:',
+        photoOptA: '<strong>Option A (Turant):</strong> Upar <strong>📷</strong> button dabaake phone ya laptop se koi bhi photo/screenshot chuno — turant Portrait aur <strong>PNG Poster</strong> pe dikhegi!',
+        photoOptB: '<strong>Option B (Sabke Liye Permanent):</strong> GitHub repo ke <code>assets/</code> folder mein <code>maam-photo.jpg</code> upload kar do — bot apne aap sabko dikha dega!',
+        uploadBtn2: '📷 Abhi Photo Chuno',
+        shareBtn: '📲 Link Share Karo',
+        copyWaBtn: '💬 WhatsApp Wish Copy',
+        wallHeading: 'Dil Ki Wall (Birthday Wishes)',
+        wallSub: 'Bina login turant screen pe lagao, ya 1 click mein GitHub wall pe hamesha ke liye save karo!',
+        lblName: 'Aapka Naam', lblBatch: 'Batch / Class (optional)', lblMsg: 'Dil Ki Baat / Birthday Wish', lblSticker: 'Sticker:',
+        phMsg: "Janamdin Mubarak ho, Samapti Ma'am! Aapki classes se Zoology bahut aasaan lagti hai!",
+        postLocal: '⚡ Yahan Turant Lagao', postGh: '🚀 GitHub Wall Pe Save',
+        phSearch: 'Wish search karo…', filterAll: 'Sab',
+        posterHeading: 'Birthday Poster Studio (1080×1350 PNG)',
+        posterSub: 'Instagram Story ya WhatsApp Status ke liye Mast HD Poster 1 click mein banao aur download karo!',
+        lblTheme: 'Color Theme Chuno', lblFrom: 'Kisne Bheja (Naam / Batch)', lblPosterWish: 'Poster Pe Wish Message',
+        posterPhotoBtn: '📷 Photo Badlo', downloadPng: '⬇️ PNG Poster Download',
+        posterTip: 'Tip: Seedha download karke WhatsApp Status ya Insta Story pe laga do!',
+        posterDefaultWish: "Janamdin Mubarak ho, Samapti Sinha Mahapatra Ma'am! Aapne Zoology ko itna aasaan aur yaadgaar bana diya. 2027 sabse best rahe!",
+        posterTitle: 'Janamdin Mubarak!',
+        posterSubLine: '31 DECEMBER 2026  •  ZOOLOGY  •  PW',
+        posterFoot: '2027 sabse khushiyon bhara saal rahe, Ma\'am!',
+        bioHeading: 'Zoology "Thank You" Flashcards',
+        bioSub: 'Kisi bhi card pe tap karo — har chapter mein Ma\'am ke liye ek pyara sa Thank You hai!',
+        tapFlip: 'Palatne ke liye tap karo',
+        quizHeading: "Samapti Ma'am × Zoology Masti Quiz",
+        quizSub: '5 mast sawaal — full marks laake patakhe phodo!',
+        closeBtn: 'Band Karo ✕',
+        modalHint: 'Card pe tap karke kholo ✨',
+        modalTop: 'Janamdin Mubarak • 31 Dec 2026',
+        modalMsg: "Aapko acchi sehat, behisaab khushiyan, aur aise hi hazaron future doctors ko inspire karne ka ek aur shandaar saal mubarak! Tough Zoology chapters ko humara favorite subject banane ke liye dil se shukriya, Ma'am!",
+        modalFoot: '"Strong basics + clear understanding = asli confidence." ❤️',
+        modeCountdown: 'Countdown chalu • 12 AM IST pe auto-release!',
+        modePreview: 'PREVIEW: 31 DEC CELEBRATION LIVE HAI',
+        modeLive: 'CELEBRATION LIVE HAI 🎉',
+        ecgToast: "❤️ ECG Secret: Sinus rhythm 72 se seedha 140 bpm! Ma'am ke liye dil se shukriya!",
+        waText: "Janamdin Mubarak ho, Samapti Sinha Mahapatra Ma'am! (31 Dec)\nAapne Zoology ko itna aasaan aur yaadgaar bana diya.\nInteractive Cake, Poster Studio & Dil Ki Wall dekho:",
+        emptyWall: 'Koi matching wish nahi mili — sabse pehle aap likho!',
+        bioCards: [
+          { icon: '❤️', title: 'Human Physiology', sub: 'Cardiac Cycle', note: 'Aapki class se prep bilkul normal sinus rhythm mein chalti hai — zero panic, full clarity!' },
+          { icon: '🧬', title: 'Genetics', sub: 'Inspiration Ka DNA', note: 'Aap se mila discipline aur confidence bilkul dominant trait ki tarah humesha saath rehta hai.' },
+          { icon: '⚡', title: 'Cell Biology', sub: 'ATP Motivation', note: 'Mitochondria cell ko power deta hai, par humari daily NEET energy Ma\'am ki class se aati hai!' },
+          { icon: '🧠', title: 'Neural Control', sub: 'Ekdam Crystal Clear', note: 'Aapka ek explanation sunte hi saare synapses ek saath chamak jaate hain — instant recall!' },
+          { icon: '🦋', title: 'Evolution', sub: 'Roz Thoda Better', note: 'Confused beginners se confident future doctors banane ke liye dil se thank you, Ma\'am.' },
+          { icon: '📘', title: 'Zoology Med Easy', sub: 'Flowchart Magic', note: 'Strong basics + clear understanding = asli confidence! Hamesha grateful rahenge, Ma\'am!' }
+        ],
+        quiz: [
+          { q: "Samapti Ma'am ke PW style ke hisaab se asli confidence kaise aata hai?", opts: ["Bina samjhe ratta maar ke", "Strong basics + clear understanding se", "NCERT diagrams chhod ke", "Raat 3 baje tension leke"], correct: 1, note: "Bilkul sahi! Strong basics + clear understanding = asli confidence! 💡" },
+          { q: "NEET aspirants ki favorite handwritten Zoology book kaunsi hai?", opts: ["Zoology Med Easy", "Calculus Express", "Organic Shortcut", "Thermodynamics Lite"], correct: 0, note: "Ekdam mast! Test se pehle Zoology Med Easy ke flowcharts life-saver hain! 📘" },
+          { q: "31 December ka birthday itna legendary kyun hota hai?", opts: ["Poori duniya countdown & patakhon se celebrate karti hai", "Cake khane ka double excuse", "Har naya saal ek level zyada wisdom", "Upar ke sabhi!"], correct: 3, note: "12 baje ke patakhe? Pakka Ma'am ke liye hi chhoot rahe hain! 🎆" },
+          { q: "Jab class mein koi tough chapter achanak samajh aa jaye toh ECG kaisa hota hai?", opts: ["Flatline", "Khushi aur relief ke mast peaks!", "Instant neend", "Notes gum ho jate hain"], correct: 1, note: "Healthy rhythm wapas! Syllabus stress gayab! ❤️" },
+          { q: "Aakhiri sawaal: Samapti Sinha Mahapatra Ma'am ko kitne marks milne chahiye?", opts: ["10 / 10", "100 / 10", "∞ / 10", "720 / 720!"], correct: -1, note: "Saare options sahi hain — full marks to our favorite Ma'am! 🏆" }
+        ]
+      },
+      en: {
+        langBtn: '🇬🇧 English',
+        title: "Happy Birthday, Samapti Sinha Mahapatra Ma'am!",
+        quote: '"Strong basics + clear understanding = real confidence in studies."',
+        confettiBtn: '🎊 Pop Fireworks',
+        openCardBtn: '💌 Flip Wish Card',
+        jumpSignBtn: '✍️ Write a Wish',
+        previewOn: '⏳ Back to Countdown',
+        previewOff: '🎆 Preview Dec 31',
+        soundOn: '🔊 Sound On',
+        soundOff: '🔇 Sound Off',
+        cdDays: 'Days', cdHours: 'Hours', cdMins: 'Minutes', cdSecs: 'Seconds',
+        tabCake: '🎂 Cake & Photo',
+        tabWall: 'Signature Wall',
+        tabPoster: '🖼️ Poster Studio (PNG)',
+        tabBio: '🧬 Zoology Notes',
+        tabQuiz: '🧠 Fun Quiz',
+        cakeIdle: 'Tap each candle — or blow them all out at once!',
+        cakeDone: "🎉 Make a wish! Happy Birthday, Samapti Sinha Mahapatra Ma'am!",
+        cakeRelit: 'Candles relit — make another wish! 🔥',
+        blowBtn: '💨 Blow Out & Wish',
+        relightBtn: '🔥 Relight',
+        tuneBtn: '🎵 Play Tune',
+        photoHeading: 'Super Easy Photo & Sharing',
+        photoIntro: "Because Instagram blocks automated downloads, we built <strong>two easy ways</strong> to add Ma'am's photo:",
+        photoOptA: '<strong>Option A (Instant):</strong> Tap <strong>📷</strong> above to pick any photo/screenshot from your device — it stays private in your browser and renders on the <strong>PNG Poster</strong>!',
+        photoOptB: '<strong>Option B (Permanent):</strong> Upload <code>assets/maam-photo.jpg</code> to GitHub — GitHub Actions detects and deploys it automatically!',
+        uploadBtn2: '📷 Choose Photo Now',
+        shareBtn: '📲 Share Link',
+        copyWaBtn: '💬 Copy WhatsApp Wish',
+        wallHeading: 'Signature Wall',
+        wallSub: 'Post instantly on your screen (no login), or click once to publish permanently via GitHub Issues!',
+        lblName: 'Your Name', lblBatch: 'Batch / Class (optional)', lblMsg: 'Your Birthday Wish', lblSticker: 'Sticker:',
+        phMsg: "Happy Birthday, Samapti Ma'am! Thank you for making Zoology so easy and fun!",
+        postLocal: '⚡ Post Here Instantly', postGh: '🚀 Post Forever (GitHub)',
+        phSearch: 'Search wishes…', filterAll: 'All',
+        posterHeading: 'Birthday Poster Studio (1080×1350 PNG)',
+        posterSub: "Create an Instagram/WhatsApp-ready birthday card with Ma'am's photo & your wish.",
+        lblTheme: 'Color Theme', lblFrom: 'From (Your Name / Batch)', lblPosterWish: 'Wish Message on Poster',
+        posterPhotoBtn: '📷 Change Photo', downloadPng: '⬇️ Download PNG Poster',
+        posterTip: 'Tip: Download straight to your gallery for Instagram Stories or WhatsApp Status!',
+        posterDefaultWish: "Happy Birthday, Samapti Sinha Mahapatra Ma'am! Thank you for making Zoology simple, inspiring, and unforgettable. Wishing you a brilliant 2027!",
+        posterTitle: 'Happy Birthday!',
+        posterSubLine: 'DECEMBER 31, 2026  •  ZOOLOGY  •  PW',
+        posterFoot: 'Wishing you endless joy & a brilliant 2027!',
+        bioHeading: 'Zoology "Thank You" Flashcards',
+        bioSub: "Tap any card to flip it — every chapter connects back to Samapti Ma'am's teaching!",
+        tapFlip: 'Tap to flip',
+        quizHeading: "Samapti Ma'am × Zoology Quiz",
+        quizSub: '5 quick, joyful questions — celebrate full marks with fireworks!',
+        closeBtn: 'Close ✕',
+        modalHint: 'Tap card to open ✨',
+        modalTop: 'Happy Birthday • Dec 31, 2026',
+        modalMsg: 'Wishing you good health, boundless joy, and another year of inspiring future doctors. Thank you for turning tough Zoology chapters into our favorite part of the day!',
+        modalFoot: '"Strong basics + clear understanding = real confidence." ❤️',
+        modeCountdown: 'Countdown active • Auto-release Dec 31 00:00 IST',
+        modePreview: 'PREVIEW: DEC 31 LIVE MODE',
+        modeLive: 'LIVE CELEBRATION MODE 🎉',
+        ecgToast: "❤️ ECG Secret: Sinus rhythm spiked with gratitude for Samapti Ma'am!",
+        waText: "Happy Birthday, Samapti Sinha Mahapatra Ma'am! (Dec 31)\nThank you for making Zoology simple & inspiring at PW.\nCheck out the Cake, Poster Studio & Wall:",
+        emptyWall: 'No matching wishes — be the first to write one!',
+        bioCards: [
+          { icon: '❤️', title: 'Human Physiology', sub: 'Cardiac Cycle', note: 'Your teaching keeps our preparation in steady sinus rhythm — calm, clear, and zero panic!' },
+          { icon: '🧬', title: 'Genetics', sub: 'DNA of Inspiration', note: 'You pass down clarity and discipline like the strongest dominant traits.' },
+          { icon: '⚡', title: 'Cell Biology', sub: 'ATP Motivation', note: 'Mitochondria may power cells, but your classes power our daily NEET momentum!' },
+          { icon: '🧠', title: 'Neural Control', sub: 'Crystal Clarity', note: 'One clean explanation from you fires every synapse faster than hours of memorizing.' },
+          { icon: '🦋', title: 'Evolution', sub: 'Constant Growth', note: 'Thank you for helping us evolve from confused beginners into confident future doctors.' },
+          { icon: '📘', title: 'Zoology Med Easy', sub: 'Flowchart Magic', note: 'Strong basics + clear understanding = real confidence in studies. Forever grateful, Ma\'am!' }
+        ],
+        quiz: [
+          { q: "According to Samapti Ma'am's PW philosophy, what builds real confidence in studies?", opts: ["Memorizing without understanding", "Strong basics + clear understanding", "Skipping NCERT diagrams", "Panic-reading at 3 AM"], correct: 1, note: "Strong basics + clear understanding = real confidence! 💡" },
+          { q: "Which iconic handwritten-style Zoology book by Samapti Ma'am is loved by NEET aspirants?", opts: ["Zoology Med Easy", "Calculus Express", "Organic Shortcut", "Thermodynamics Lite"], correct: 0, note: "Zoology Med Easy flowcharts save the day before every test! 📘" },
+          { q: "Why is a December 31 birthday extra legendary?", opts: ["The whole world counts down with fireworks", "Double excuse for cake", "Every New Year starts wiser", "All of the above!"], correct: 3, note: "Midnight fireworks? Clearly thrown for Ma'am! 🎆" },
+          { q: "What happens to a student's ECG when a tough chapter finally clicks?", opts: ["Flatline", "Happy peaks of pure relief!", "Instant nap", "Lost notes"], correct: 1, note: "Healthy rhythm restored — syllabus stress dropped to zero! ❤️" },
+          { q: "Final check: What score does Samapti Sinha Mahapatra Ma'am deserve?", opts: ["10 / 10", "100 / 10", "∞ / 10", "720 / 720!"], correct: -1, note: "Every answer is right — full marks! 🏆" }
+        ]
+      }
+    };
+
+    let lang = 'hi'; // Hinglish default!
     let remoteWishes = [];
     let localWishes = [];
     let activeFilter = 'all';
@@ -736,8 +871,8 @@
     let forcePreviewLive = new URLSearchParams(location.search).get('celebrate') === 'true';
     let celebratedOnce = false;
     let soundOn = false;
-    let currentPhotoUrl = './assets/zoology-emblem.svg';
     let currentPhotoImg = null;
+    let qIdx = 0, qScore = 0, qLocked = false;
 
     const toastEl = document.getElementById('toast');
     let toastTimer = null;
@@ -745,54 +880,122 @@
       toastEl.textContent = msg;
       toastEl.classList.add('show');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2800);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2900);
     }
 
-    // Theme
+    function applyLang() {
+      const t = I18N[lang];
+      document.getElementById('langToggle').textContent = t.langBtn;
+      document.getElementById('heroTitle').textContent = t.title;
+      document.getElementById('heroQuote').textContent = t.quote;
+      document.getElementById('confettiBtn').textContent = t.confettiBtn;
+      document.getElementById('openCardBtn').textContent = t.openCardBtn;
+      document.getElementById('jumpSignBtn').textContent = t.jumpSignBtn;
+      document.getElementById('previewLiveBtn').textContent = forcePreviewLive ? t.previewOn : t.previewOff;
+      document.getElementById('soundToggle').textContent = soundOn ? t.soundOn : t.soundOff;
+      document.getElementById('lblDays').textContent = t.cdDays;
+      document.getElementById('lblHours').textContent = t.cdHours;
+      document.getElementById('lblMins').textContent = t.cdMins;
+      document.getElementById('lblSecs').textContent = t.cdSecs;
+      document.getElementById('tabBtnCake').textContent = t.tabCake;
+      document.getElementById('tabWallTxt').textContent = t.tabWall;
+      document.getElementById('tabBtnPoster').textContent = t.tabPoster;
+      document.getElementById('tabBtnBio').textContent = t.tabBio;
+      document.getElementById('tabBtnQuiz').textContent = t.tabQuiz;
+      document.getElementById('cakeStatus').textContent = candlesOut() === candles.length ? t.cakeDone : t.cakeIdle;
+      document.getElementById('blowAllBtn').textContent = t.blowBtn;
+      document.getElementById('relightBtn').textContent = t.relightBtn;
+      document.getElementById('playTuneBtn').textContent = t.tuneBtn;
+      document.getElementById('photoHeading').textContent = t.photoHeading;
+      document.getElementById('photoIntro').innerHTML = t.photoIntro;
+      document.getElementById('photoOptions').innerHTML = `<div>${t.photoOptA}</div><div>${t.photoOptB}</div>`;
+      document.getElementById('uploadPhotoBtn2').textContent = t.uploadBtn2;
+      document.getElementById('nativeShareBtn').textContent = t.shareBtn;
+      document.getElementById('copyWaBtn').textContent = t.copyWaBtn;
+      document.getElementById('wallHeading').textContent = t.wallHeading;
+      document.getElementById('wallSub').textContent = t.wallSub;
+      document.getElementById('lblName').textContent = t.lblName;
+      document.getElementById('lblBatch').textContent = t.lblBatch;
+      document.getElementById('lblMsg').textContent = t.lblMsg;
+      document.getElementById('lblSticker').textContent = t.lblSticker;
+      document.getElementById('wMsg').placeholder = t.phMsg;
+      document.getElementById('postLocalBtn').textContent = t.postLocal;
+      document.getElementById('postGithubBtn').textContent = t.postGh;
+      document.getElementById('wallSearch').placeholder = t.phSearch;
+      document.getElementById('filterAll').textContent = t.filterAll;
+      document.getElementById('posterHeading').textContent = t.posterHeading;
+      document.getElementById('posterSub').textContent = t.posterSub;
+      document.getElementById('lblTheme').textContent = t.lblTheme;
+      document.getElementById('lblFrom').textContent = t.lblFrom;
+      document.getElementById('lblPosterWish').textContent = t.lblPosterWish;
+      document.getElementById('posterPhotoBtn').textContent = t.posterPhotoBtn;
+      document.getElementById('downloadPngBtn').textContent = t.downloadPng;
+      document.getElementById('posterTip').textContent = t.posterTip;
+      document.getElementById('bioHeading').textContent = t.bioHeading;
+      document.getElementById('bioSub').textContent = t.bioSub;
+      document.getElementById('quizHeading').textContent = t.quizHeading;
+      document.getElementById('quizSub').textContent = t.quizSub;
+      document.getElementById('closeCardBtn').textContent = t.closeBtn;
+      document.getElementById('modalHint').textContent = t.modalHint;
+      document.getElementById('modalBackTop').textContent = t.modalTop;
+      document.getElementById('modalBackMsg').textContent = t.modalMsg;
+      document.getElementById('modalBackFoot').textContent = t.modalFoot;
+      renderBio();
+      renderQuiz();
+      renderWall();
+      drawPoster();
+      tick();
+    }
+
+    document.getElementById('langToggle').addEventListener('click', () => {
+      lang = lang === 'hi' ? 'en' : 'hi';
+      document.getElementById('posterWish').value = I18N[lang].posterDefaultWish;
+      applyLang();
+      showToast(lang === 'hi' ? '🇮🇳 Hinglish theme ON!' : '🇬🇧 Switched to English!');
+    });
+
+    // Theme toggle
     document.getElementById('themeToggle').addEventListener('click', () => {
       const html = document.documentElement;
       html.setAttribute('data-theme', html.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
     });
 
-    // Sound Synthesizer (Web Audio API - zero MP3 files!)
+    // Web Audio Birthday Tune
     let audioCtx = null;
     function playBirthdayTune(force = false) {
       if (!soundOn && !force) return;
       try {
         if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         if (audioCtx.state === 'suspended') audioCtx.resume();
-        // Happy Birthday melody (notes in Hz, duration in sec)
         const seq = [
           [262, 0.22], [262, 0.14], [294, 0.36], [262, 0.36], [349, 0.36], [330, 0.6],
           [262, 0.22], [262, 0.14], [294, 0.36], [262, 0.36], [392, 0.36], [349, 0.6],
           [262, 0.22], [262, 0.14], [523, 0.36], [440, 0.36], [349, 0.32], [330, 0.32], [294, 0.5]
         ];
-        let t = audioCtx.currentTime + 0.05;
+        let time = audioCtx.currentTime + 0.05;
         seq.forEach(([freq, dur]) => {
           const osc = audioCtx.createOscillator();
           const gain = audioCtx.createGain();
           osc.type = 'triangle';
-          osc.frequency.setValueAtTime(freq, t);
-          gain.gain.setValueAtTime(0.001, t);
-          gain.gain.exponentialRampToValueAtTime(0.11, t + 0.03);
-          gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start(t);
-          osc.stop(t + dur + 0.02);
-          t += dur + 0.04;
+          osc.frequency.setValueAtTime(freq, time);
+          gain.gain.setValueAtTime(0.001, time);
+          gain.gain.exponentialRampToValueAtTime(0.11, time + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.001, time + dur);
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(time); osc.stop(time + dur + 0.02);
+          time += dur + 0.04;
         });
       } catch {}
     }
 
-    document.getElementById('soundToggle').addEventListener('click', e => {
+    document.getElementById('soundToggle').addEventListener('click', () => {
       soundOn = !soundOn;
-      e.currentTarget.textContent = soundOn ? '🔊 Sound On' : '🔇 Sound Off';
-      if (soundOn) showToast('Birthday chime enabled!');
+      document.getElementById('soundToggle').textContent = soundOn ? I18N[lang].soundOn : I18N[lang].soundOff;
+      if (soundOn) showToast(lang === 'hi' ? 'Birthday chime chalu ho gaya! 🔊' : 'Birthday chime enabled!');
     });
     document.getElementById('playTuneBtn').addEventListener('click', () => {
       playBirthdayTune(true);
-      showToast('🎵 Playing Happy Birthday chime!');
+      showToast(lang === 'hi' ? '🎵 Happy Birthday tune baj raha hai!' : '🎵 Playing Happy Birthday chime!');
     });
 
     // Fireworks + Confetti Canvas
@@ -810,17 +1013,7 @@
       for (let i = 0; i < count; i++) {
         const a = Math.random() * Math.PI * 2;
         const sp = 2.5 + Math.random() * 9;
-        parts.push({
-          x: cx + (Math.random() - 0.5) * 80,
-          y: cy + (Math.random() - 0.5) * 28,
-          vx: Math.cos(a) * sp,
-          vy: Math.sin(a) * sp - 3.6,
-          s: 5 + Math.random() * 6,
-          r: Math.random() * Math.PI,
-          vr: (Math.random() - 0.5) * 0.28,
-          life: 1,
-          c: colors[i % colors.length]
-        });
+        parts.push({ x: cx + (Math.random() - 0.5) * 80, y: cy + (Math.random() - 0.5) * 28, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 3.6, s: 5 + Math.random() * 6, r: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 0.28, life: 1, c: colors[i % colors.length] });
       }
       if (!raf) stepFx();
     }
@@ -834,13 +1027,7 @@
       parts = parts.filter(p => p.life > 0.02 && p.y < fx.height + 30);
       for (const p of parts) {
         p.x += p.vx; p.y += p.vy; p.vy += 0.21; p.vx *= 0.99; p.r += p.vr; p.life -= 0.008;
-        fctx.save();
-        fctx.globalAlpha = Math.max(0, p.life);
-        fctx.translate(p.x, p.y);
-        fctx.rotate(p.r);
-        fctx.fillStyle = p.c;
-        fctx.fillRect(-p.s / 2, -p.s / 3, p.s, p.s * 0.65);
-        fctx.restore();
+        fctx.save(); fctx.globalAlpha = Math.max(0, p.life); fctx.translate(p.x, p.y); fctx.rotate(p.r); fctx.fillStyle = p.c; fctx.fillRect(-p.s / 2, -p.s / 3, p.s, p.s * 0.65); fctx.restore();
       }
       if (parts.length) raf = requestAnimationFrame(stepFx);
       else { raf = null; fctx.clearRect(0, 0, fx.width, fx.height); }
@@ -849,42 +1036,40 @@
     document.getElementById('confettiBtn').addEventListener('click', () => {
       dualFireworks();
       playBirthdayTune(false);
-      showToast("Happy Birthday, Samapti Sinha Mahapatra Ma'am! 🎆");
+      showToast(lang === 'hi' ? "Janamdin Mubarak ho, Samapti Ma'am! 🎆" : "Happy Birthday, Samapti Ma'am! 🎆");
     });
     document.getElementById('heartEggBtn').addEventListener('click', () => {
       burst(80, 0.38, 0.44);
-      showToast("❤️ ECG Secret: Sinus rhythm spiked with gratitude for Samapti Ma'am!");
+      showToast(I18N[lang].ecgToast);
     });
 
-    // Countdown + Live Preview Toggle
+    // Countdown
     function tick() {
+      const t = I18N[lang];
       const diff = BIRTHDAY_MS - Date.now();
       const pad = n => String(Math.max(0, n)).padStart(2, '0');
       const live = forcePreviewLive || diff <= 0;
       if (live) {
         ['cdDays', 'cdHours', 'cdMins', 'cdSecs'].forEach(id => { document.getElementById(id).textContent = '00'; });
         document.getElementById('modeDot').classList.add('live');
-        document.getElementById('modeText').textContent = forcePreviewLive ? 'PREVIEW: DEC 31 LIVE MODE' : 'LIVE CELEBRATION MODE 🎉';
+        document.getElementById('modeText').textContent = forcePreviewLive ? t.modePreview : t.modeLive;
         if (!celebratedOnce) { celebratedOnce = true; dualFireworks(); }
         return;
       }
-      const d = Math.floor(diff / 86400000);
-      const h = Math.floor((diff % 86400000) / 3600000);
-      const m = Math.floor((diff % 3600000) / 60000);
-      const s = Math.floor((diff % 60000) / 1000);
-      document.getElementById('cdDays').textContent = pad(d);
-      document.getElementById('cdHours').textContent = pad(h);
-      document.getElementById('cdMins').textContent = pad(m);
-      document.getElementById('cdSecs').textContent = pad(s);
+      document.getElementById('modeDot').classList.remove('live');
+      document.getElementById('modeText').textContent = t.modeCountdown;
+      document.getElementById('cdDays').textContent = pad(Math.floor(diff / 86400000));
+      document.getElementById('cdHours').textContent = pad(Math.floor((diff % 86400000) / 3600000));
+      document.getElementById('cdMins').textContent = pad(Math.floor((diff % 3600000) / 60000));
+      document.getElementById('cdSecs').textContent = pad(Math.floor((diff % 60000) / 1000));
     }
-    tick();
     setInterval(tick, 1000);
 
-    document.getElementById('previewLiveBtn').addEventListener('click', e => {
+    document.getElementById('previewLiveBtn').addEventListener('click', () => {
       forcePreviewLive = !forcePreviewLive;
-      e.currentTarget.textContent = forcePreviewLive ? '⏳ Back to Countdown' : '🎆 Preview Dec 31';
-      if (forcePreviewLive) { celebratedOnce = false; tick(); showToast('Previewing Dec 31 Midnight Celebration Mode!'); }
-      else { document.getElementById('modeDot').classList.remove('live'); document.getElementById('modeText').textContent = 'Countdown active • Auto-release Dec 31 00:00 IST'; tick(); }
+      document.getElementById('previewLiveBtn').textContent = forcePreviewLive ? I18N[lang].previewOn : I18N[lang].previewOff;
+      if (forcePreviewLive) { celebratedOnce = false; tick(); showToast(lang === 'hi' ? '31 Dec Midnight Mode Preview chalu! 🎆' : 'Previewing Dec 31 Midnight Mode!'); }
+      else { tick(); }
     });
 
     // Tabs
@@ -896,10 +1081,7 @@
       if (tabName === 'poster') drawPoster();
     }
     tabBtns.forEach(btn => btn.addEventListener('click', () => openTab(btn.dataset.tab)));
-    document.getElementById('jumpSignBtn').addEventListener('click', () => {
-      openTab('wall');
-      setTimeout(() => document.getElementById('wName').focus(), 120);
-    });
+    document.getElementById('jumpSignBtn').addEventListener('click', () => { openTab('wall'); setTimeout(() => document.getElementById('wName').focus(), 120); });
 
     // Flip Modal
     const modal = document.getElementById('cardModal');
@@ -911,9 +1093,8 @@
     document.getElementById('flipStage').addEventListener('click', flipModalCard);
     document.getElementById('flipStage').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flipModalCard(); } });
 
-    // Photo Loader (repo photo OR instant local upload)
+    // Photo Loader
     function setPhoto(src) {
-      currentPhotoUrl = src;
       document.getElementById('heroPortrait').src = src;
       document.getElementById('modalPortrait').src = src;
       const img = new Image();
@@ -921,9 +1102,7 @@
       img.src = src;
     }
     const photoInput = document.getElementById('photoFileInput');
-    ['uploadPhotoBtn', 'uploadPhotoBtn2', 'posterPhotoBtn'].forEach(id => {
-      document.getElementById(id).addEventListener('click', () => photoInput.click());
-    });
+    ['uploadPhotoBtn', 'uploadPhotoBtn2', 'posterPhotoBtn'].forEach(id => document.getElementById(id).addEventListener('click', () => photoInput.click()));
     photoInput.addEventListener('change', e => {
       const file = e.target.files?.[0];
       if (!file) return;
@@ -932,65 +1111,52 @@
         if (typeof ev.target?.result === 'string') {
           setPhoto(ev.target.result);
           burst(50, 0.25, 0.28);
-          showToast('Photo added to portrait, card & PNG poster! 📷');
+          showToast(lang === 'hi' ? 'Photo lag gayi portrait aur PNG Poster pe! 📷' : 'Photo added to portrait & PNG poster!');
         }
       };
       reader.readAsDataURL(file);
     });
-    // Preload default emblem for canvas poster
     setPhoto('./assets/zoology-emblem.svg');
 
-    // Interactive Birthday Cake
+    // Interactive Cake
     const candles = Array.from(document.querySelectorAll('.candle'));
+    const candlesOut = () => candles.filter(c => c.classList.contains('out')).length;
     function checkCandles() {
-      const left = candles.filter(c => !c.classList.contains('out')).length;
+      const left = candles.length - candlesOut();
       const status = document.getElementById('cakeStatus');
       if (left === 0) {
-        status.textContent = "🎉 Make a wish! Happy Birthday, Samapti Sinha Mahapatra Ma'am!";
+        status.textContent = I18N[lang].cakeDone;
         dualFireworks();
         playBirthdayTune(true);
       } else {
-        status.textContent = `${left} lit ${left === 1 ? 'candle' : 'candles'} left — tap to blow out!`;
+        status.textContent = lang === 'hi' ? `${left} mom batti baaki hain — tap karke bujhao!` : `${left} lit ${left === 1 ? 'candle' : 'candles'} left — tap to blow out!`;
       }
     }
-    candles.forEach(c => c.addEventListener('click', () => {
-      if (!c.classList.contains('out')) { c.classList.add('out'); checkCandles(); }
-    }));
+    candles.forEach(c => c.addEventListener('click', () => { if (!c.classList.contains('out')) { c.classList.add('out'); checkCandles(); } }));
     document.getElementById('blowAllBtn').addEventListener('click', () => {
       candles.forEach((c, i) => setTimeout(() => { c.classList.add('out'); if (i === candles.length - 1) checkCandles(); }, i * 110));
     });
     document.getElementById('relightBtn').addEventListener('click', () => {
       candles.forEach(c => c.classList.remove('out'));
-      document.getElementById('cakeStatus').textContent = 'Candles relit — make another wish! 🔥';
+      document.getElementById('cakeStatus').textContent = I18N[lang].cakeRelit;
     });
 
     // Share / WhatsApp
-    const getShareText = () => [
-      "Happy Birthday, Samapti Sinha Mahapatra Ma'am! (Dec 31)",
-      "Thank you for making Zoology simple & inspiring at PW.",
-      "Interactive Birthday Wall, Cake & Poster Studio:",
-      location.href
-    ].join('\n');
     document.getElementById('copyWaBtn').addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(getShareText()); showToast('Copied WhatsApp-ready wish! 💬'); }
-      catch { showToast('Copy the URL directly to share.'); }
+      try { await navigator.clipboard.writeText(`${I18N[lang].waText}\n${location.href}`); showToast(lang === 'hi' ? 'WhatsApp wish copy ho gaya! 💬' : 'Copied WhatsApp wish!'); }
+      catch { showToast('Copy URL directly to share.'); }
     });
     document.getElementById('nativeShareBtn').addEventListener('click', async () => {
       if (navigator.share) {
-        try { await navigator.share({ title: "Happy Birthday, Samapti Ma'am!", text: getShareText(), url: location.href }); } catch {}
+        try { await navigator.share({ title: "Janamdin Mubarak, Samapti Ma'am!", text: I18N[lang].waText, url: location.href }); } catch {}
       } else {
-        try { await navigator.clipboard.writeText(location.href); showToast('Link copied! Paste in WhatsApp or Instagram.'); }
-        catch { showToast('Share URL: ' + location.href); }
+        try { await navigator.clipboard.writeText(location.href); showToast(lang === 'hi' ? 'Link copy ho gaya! WhatsApp/Insta pe bhejo.' : 'Link copied!'); } catch {}
       }
     });
 
-    // Signature Wall (merged remote + local)
-    function loadLocal() {
-      try { const p = JSON.parse(localStorage.getItem(LOCAL_KEY) || '[]'); return Array.isArray(p) ? p : []; } catch { return []; }
-    }
-    function saveLocal() { try { localStorage.setItem(LOCAL_KEY, JSON.stringify(localWishes)); } catch {} }
-    localWishes = loadLocal();
-
+    // Signature Wall
+    try { const p = JSON.parse(localStorage.getItem(LOCAL_KEY) || '[]'); if (Array.isArray(p)) localWishes = p; } catch {}
+    const saveLocal = () => { try { localStorage.setItem(LOCAL_KEY, JSON.stringify(localWishes)); } catch {} };
     document.querySelectorAll('.sticker-pick').forEach(btn => {
       btn.addEventListener('click', () => {
         selectedEmoji = btn.dataset.emoji;
@@ -999,10 +1165,9 @@
       });
     });
 
-    function allWishes() { return [...localWishes, ...(remoteWishes.length ? remoteWishes : FALLBACK_WISHES)]; }
     function renderWall() {
       const q = document.getElementById('wallSearch').value.trim().toLowerCase();
-      const combined = allWishes();
+      const combined = [...localWishes, ...(remoteWishes.length ? remoteWishes : FALLBACK_WISHES)];
       document.getElementById('wallCount').textContent = String(combined.length);
       const filtered = combined.filter(w => {
         const hay = `${w.name} ${w.tag || ''} ${w.message}`.toLowerCase();
@@ -1015,20 +1180,16 @@
       if (!filtered.length) {
         const empty = document.createElement('div');
         empty.style.cssText = 'grid-column:1/-1; text-align:center; padding:24px; color:var(--muted); border:1px dashed var(--border); border-radius:14px;';
-        empty.textContent = 'No matching wishes — be the first to write one!';
+        empty.textContent = I18N[lang].emptyWall;
         grid.appendChild(empty);
         return;
       }
       filtered.forEach(w => {
-        const card = document.createElement('article');
-        card.className = 'wish-card';
-        const top = document.createElement('div');
-        top.style.cssText = 'display:flex; justify-content:space-between; align-items:flex-start; gap:8px;';
-        const emo = document.createElement('span'); emo.style.fontSize = '24px'; emo.textContent = w.emoji || '🎂';
-        top.appendChild(emo);
+        const card = document.createElement('article'); card.className = 'wish-card';
+        const top = document.createElement('div'); top.style.cssText = 'display:flex; justify-content:space-between; align-items:flex-start; gap:8px;';
+        const emo = document.createElement('span'); emo.style.fontSize = '24px'; emo.textContent = w.emoji || '🎂'; top.appendChild(emo);
         if (w.local) {
-          const del = document.createElement('button');
-          del.type = 'button'; del.className = 'btn-sm'; del.style.padding = '2px 7px'; del.textContent = '✕';
+          const del = document.createElement('button'); del.type = 'button'; del.className = 'btn-sm'; del.style.padding = '2px 7px'; del.textContent = '✕';
           del.addEventListener('click', () => { localWishes = localWishes.filter(x => x.id !== w.id); saveLocal(); renderWall(); });
           top.appendChild(del);
         } else if (w.sample) {
@@ -1055,10 +1216,8 @@
       const message = document.getElementById('wMsg').value.trim();
       if (!name || !message) return;
       localWishes.unshift({ id: 'loc-' + Date.now(), name, tag, emoji: selectedEmoji, message, local: true });
-      saveLocal();
-      renderWall();
-      burst(70, 0.5, 0.4);
-      showToast('Added instantly to your wall! 🎉');
+      saveLocal(); renderWall(); burst(70, 0.5, 0.4);
+      showToast(lang === 'hi' ? 'Wah! Aapki wish wall pe lag gayi! 🎉' : 'Added instantly to your wall!');
       e.target.reset();
     });
 
@@ -1074,7 +1233,7 @@
       url.searchParams.set('sticker', selectedOption);
       if (message) url.searchParams.set('message', message);
       window.open(url.toString(), '_blank', 'noopener');
-      showToast('Opened pre-filled GitHub form — just click Create!');
+      showToast(lang === 'hi' ? 'Pre-filled form khul gaya — bas Create dabao!' : 'Opened pre-filled GitHub form — click Create!');
     });
 
     document.getElementById('wallSearch').addEventListener('input', renderWall);
@@ -1086,7 +1245,7 @@
       });
     });
 
-    // Poster Studio Canvas Renderer (1080 x 1350 PNG)
+    // Poster Studio Canvas Renderer
     const posterCanvas = document.getElementById('posterCanvas');
     const pctx = posterCanvas.getContext('2d');
     const themes = {
@@ -1094,54 +1253,30 @@
       rosegold: { bg1: '#230e19', bg2: '#4c1d34', bg3: '#1f1629', a1: '#fda4af', a2: '#fcd34d', a3: '#f9a8d4' },
       emerald: { bg1: '#061a17', bg2: '#0f3d36', bg3: '#0f172a', a1: '#5eead4', a2: '#fde047', a3: '#38bdf8' }
     };
-
     function wrapCanvas(ctx, text, maxW) {
-      const words = text.split(/\s+/);
-      const lines = [];
-      let line = '';
-      for (const w of words) {
-        const test = line ? line + ' ' + w : w;
-        if (ctx.measureText(test).width > maxW && line) { lines.push(line); line = w; }
-        else line = test;
-      }
-      if (line) lines.push(line);
-      return lines;
+      const words = text.split(/\s+/); const lines = []; let line = '';
+      for (const w of words) { const test = line ? line + ' ' + w : w; if (ctx.measureText(test).width > maxW && line) { lines.push(line); line = w; } else line = test; }
+      if (line) lines.push(line); return lines;
     }
-
     function drawPoster() {
+      const t = I18N[lang];
       const W = 1080, H = 1350;
       const th = themes[document.getElementById('posterTheme').value] || themes.nebula;
-      const from = document.getElementById('posterFrom').value.trim() || 'Your Students';
-      const wish = document.getElementById('posterWish').value.trim() || "Happy Birthday, Samapti Ma'am!";
-
+      const from = document.getElementById('posterFrom').value.trim() || 'Students';
+      const wish = document.getElementById('posterWish').value.trim() || t.posterDefaultWish;
       const bg = pctx.createLinearGradient(0, 0, W, H);
       bg.addColorStop(0, th.bg1); bg.addColorStop(0.55, th.bg2); bg.addColorStop(1, th.bg3);
       pctx.fillStyle = bg; pctx.fillRect(0, 0, W, H);
-
-      // Decorative border
-      pctx.strokeStyle = 'rgba(255,255,255,0.22)';
-      pctx.lineWidth = 4;
-      pctx.strokeRect(42, 42, W - 84, H - 84);
-
-      // Soft glow
+      pctx.strokeStyle = 'rgba(255,255,255,0.22)'; pctx.lineWidth = 4; pctx.strokeRect(42, 42, W - 84, H - 84);
       const glow = pctx.createRadialGradient(W / 2, 340, 20, W / 2, 340, 420);
-      glow.addColorStop(0, th.a1 + '33'); glow.addColorStop(1, 'transparent');
-      pctx.fillStyle = glow; pctx.fillRect(0, 0, W, H);
-
-      // Top label
-      pctx.fillStyle = th.a2;
-      pctx.font = '700 26px ui-monospace, Menlo, monospace';
-      pctx.textAlign = 'center';
-      pctx.fillText('DECEMBER 31, 2026  •  ZOOLOGY  •  PW', W / 2, 128);
-
-      // Circular Portrait
+      glow.addColorStop(0, th.a1 + '33'); glow.addColorStop(1, 'transparent'); pctx.fillStyle = glow; pctx.fillRect(0, 0, W, H);
+      pctx.fillStyle = th.a2; pctx.font = '700 26px ui-monospace, Menlo, monospace'; pctx.textAlign = 'center';
+      pctx.fillText(t.posterSubLine, W / 2, 128);
       const cx = W / 2, cy = 350, rad = 162;
       const ring = pctx.createLinearGradient(cx - rad, cy - rad, cx + rad, cy + rad);
       ring.addColorStop(0, th.a1); ring.addColorStop(0.5, th.a2); ring.addColorStop(1, th.a3);
       pctx.beginPath(); pctx.arc(cx, cy, rad + 10, 0, Math.PI * 2); pctx.fillStyle = ring; pctx.fill();
-
-      pctx.save();
-      pctx.beginPath(); pctx.arc(cx, cy, rad, 0, Math.PI * 2); pctx.clip();
+      pctx.save(); pctx.beginPath(); pctx.arc(cx, cy, rad, 0, Math.PI * 2); pctx.clip();
       pctx.fillStyle = '#0f172a'; pctx.fillRect(cx - rad, cy - rad, rad * 2, rad * 2);
       if (currentPhotoImg) {
         const iw = currentPhotoImg.naturalWidth || 320, ih = currentPhotoImg.naturalHeight || 320;
@@ -1150,152 +1285,78 @@
         pctx.drawImage(currentPhotoImg, cx - dw / 2, cy - dh / 2, dw, dh);
       }
       pctx.restore();
-
-      // Title
       const tg = pctx.createLinearGradient(180, 0, W - 180, 0);
       tg.addColorStop(0, th.a1); tg.addColorStop(0.5, th.a2); tg.addColorStop(1, th.a3);
-      pctx.fillStyle = tg;
-      pctx.font = '800 74px -apple-system, Segoe UI, Roboto, sans-serif';
-      pctx.fillText('Happy Birthday!', W / 2, 622);
-
-      pctx.fillStyle = '#f8fafc';
-      pctx.font = '700 48px -apple-system, Segoe UI, Roboto, sans-serif';
+      pctx.fillStyle = tg; pctx.font = '800 68px -apple-system, Segoe UI, Roboto, sans-serif';
+      pctx.fillText(t.posterTitle, W / 2, 622);
+      pctx.fillStyle = '#f8fafc'; pctx.font = '700 46px -apple-system, Segoe UI, Roboto, sans-serif';
       pctx.fillText('Samapti Sinha Mahapatra', W / 2, 692);
-
-      // ECG divider
-      pctx.strokeStyle = th.a3;
-      pctx.lineWidth = 5;
-      pctx.lineJoin = 'round';
-      pctx.lineCap = 'round';
-      pctx.beginPath();
-      pctx.moveTo(250, 748); pctx.lineTo(470, 748); pctx.lineTo(494, 718);
-      pctx.lineTo(520, 776); pctx.lineTo(546, 730); pctx.lineTo(568, 748); pctx.lineTo(830, 748);
-      pctx.stroke();
-
-      // Wish Card Box
-      pctx.fillStyle = 'rgba(255,255,255,0.08)';
-      pctx.strokeStyle = 'rgba(255,255,255,0.18)';
-      pctx.lineWidth = 2;
-      pctx.beginPath();
-      if (pctx.roundRect) pctx.roundRect(100, 810, W - 200, 310, 28);
-      else pctx.rect(100, 810, W - 200, 310);
-      pctx.fill(); pctx.stroke();
-
-      pctx.fillStyle = '#f1f5f9';
-      pctx.font = '500 34px -apple-system, Segoe UI, Roboto, sans-serif';
+      pctx.strokeStyle = th.a3; pctx.lineWidth = 5; pctx.lineJoin = 'round'; pctx.lineCap = 'round';
+      pctx.beginPath(); pctx.moveTo(250, 748); pctx.lineTo(470, 748); pctx.lineTo(494, 718); pctx.lineTo(520, 776); pctx.lineTo(546, 730); pctx.lineTo(568, 748); pctx.lineTo(830, 748); pctx.stroke();
+      pctx.fillStyle = 'rgba(255,255,255,0.08)'; pctx.strokeStyle = 'rgba(255,255,255,0.18)'; pctx.lineWidth = 2;
+      pctx.beginPath(); if (pctx.roundRect) pctx.roundRect(100, 810, W - 200, 310, 28); else pctx.rect(100, 810, W - 200, 310); pctx.fill(); pctx.stroke();
+      pctx.fillStyle = '#f1f5f9'; pctx.font = '500 33px -apple-system, Segoe UI, Roboto, sans-serif';
       const lines = wrapCanvas(pctx, `"${wish}"`, W - 290).slice(0, 5);
       const startY = 890 + (5 - lines.length) * 16;
       lines.forEach((ln, idx) => pctx.fillText(ln, W / 2, startY + idx * 48));
-
-      // From signature
-      pctx.fillStyle = th.a2;
-      pctx.font = '700 30px -apple-system, Segoe UI, Roboto, sans-serif';
+      pctx.fillStyle = th.a2; pctx.font = '700 30px -apple-system, Segoe UI, Roboto, sans-serif';
       pctx.fillText(`— ${from}`, W / 2, 1188);
-
-      pctx.fillStyle = '#94a3b8';
-      pctx.font = '500 22px ui-monospace, Menlo, monospace';
-      pctx.fillText('Wishing you endless joy & a brilliant 2027!', W / 2, 1252);
+      pctx.fillStyle = '#94a3b8'; pctx.font = '500 22px ui-monospace, Menlo, monospace';
+      pctx.fillText(t.posterFoot, W / 2, 1252);
     }
-
-    ['posterTheme', 'posterFrom', 'posterWish'].forEach(id => {
-      document.getElementById(id).addEventListener('input', drawPoster);
-    });
+    ['posterTheme', 'posterFrom', 'posterWish'].forEach(id => document.getElementById(id).addEventListener('input', drawPoster));
     document.getElementById('downloadPngBtn').addEventListener('click', () => {
       drawPoster();
       const link = document.createElement('a');
-      link.download = 'happy-birthday-samapti-mam-2026.png';
+      link.download = 'janamdin-mubarak-samapti-mam-2026.png';
       link.href = posterCanvas.toDataURL('image/png');
       link.click();
       burst(65, 0.5, 0.4);
-      showToast('Downloaded 1080×1350 PNG poster! 🎉');
+      showToast(lang === 'hi' ? 'HD PNG Poster download ho gaya! 🎉' : 'Downloaded 1080×1350 PNG poster!');
     });
 
-    // Zoology Flip Flashcards
-    const bioCards = [
-      { icon: '❤️', title: 'Human Physiology', sub: 'Cardiac Cycle', note: "Your teaching keeps our preparation in steady sinus rhythm — calm, clear, and zero panic!" },
-      { icon: '🧬', title: 'Genetics', sub: 'DNA of Inspiration', note: "You pass down clarity and discipline like the strongest dominant traits." },
-      { icon: '⚡', title: 'Cell Biology', sub: 'ATP Motivation', note: "Mitochondria may power cells, but your classes power our daily NEET momentum!" },
-      { icon: '🧠', title: 'Neural Control', sub: 'Crystal Clarity', note: "One clean explanation from you fires every synapse faster than hours of memorizing." },
-      { icon: '🦋', title: 'Evolution', sub: 'Constant Growth', note: "Thank you for helping us evolve from confused beginners into confident future doctors." },
-      { icon: '📘', title: 'Zoology Med Easy', sub: 'Flowchart Magic', note: "Strong basics + clear understanding = real confidence in studies. Forever grateful, Ma'am!" }
-    ];
-    const bioGrid = document.getElementById('bioGrid');
-    bioCards.forEach(c => {
-      const stage = document.createElement('div');
-      stage.className = 'flip-stage bio-card';
-      stage.tabIndex = 0;
-      stage.role = 'button';
-      const inner = document.createElement('div');
-      inner.className = 'flip-inner';
-      const front = document.createElement('div');
-      front.className = 'flip-face';
-      const ic = document.createElement('div'); ic.style.fontSize = '34px'; ic.textContent = c.icon;
-      const ti = document.createElement('strong'); ti.style.fontSize = '15px'; ti.textContent = c.title;
-      const sb = document.createElement('span'); sb.style.cssText = 'font-size:12px; color:var(--teal); font-weight:600;'; sb.textContent = c.sub;
-      const ht = document.createElement('span'); ht.style.cssText = 'font-size:11.5px; color:var(--muted);'; ht.textContent = 'Tap to flip';
-      front.append(ic, ti, sb, ht);
-      const back = document.createElement('div');
-      back.className = 'flip-face flip-back';
-      const nt = document.createElement('p'); nt.style.cssText = 'margin:0; font-size:13.5px; line-height:1.5;'; nt.textContent = c.note;
-      back.appendChild(nt);
-      inner.append(front, back);
-      stage.appendChild(inner);
-      stage.addEventListener('click', () => inner.classList.toggle('flipped'));
-      stage.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); inner.classList.toggle('flipped'); } });
-      bioGrid.appendChild(stage);
-    });
+    // Bio Flashcards
+    function renderBio() {
+      const bioGrid = document.getElementById('bioGrid');
+      bioGrid.innerHTML = '';
+      I18N[lang].bioCards.forEach(c => {
+        const stage = document.createElement('div'); stage.className = 'flip-stage bio-card'; stage.tabIndex = 0; stage.role = 'button';
+        const inner = document.createElement('div'); inner.className = 'flip-inner';
+        const front = document.createElement('div'); front.className = 'flip-face';
+        const ic = document.createElement('div'); ic.style.fontSize = '34px'; ic.textContent = c.icon;
+        const ti = document.createElement('strong'); ti.style.fontSize = '15px'; ti.textContent = c.title;
+        const sb = document.createElement('span'); sb.style.cssText = 'font-size:12px; color:var(--teal); font-weight:600;'; sb.textContent = c.sub;
+        const ht = document.createElement('span'); ht.style.cssText = 'font-size:11.5px; color:var(--muted);'; ht.textContent = I18N[lang].tapFlip;
+        front.append(ic, ti, sb, ht);
+        const back = document.createElement('div'); back.className = 'flip-face flip-back';
+        const nt = document.createElement('p'); nt.style.cssText = 'margin:0; font-size:13.5px; line-height:1.5;'; nt.textContent = c.note;
+        back.appendChild(nt);
+        inner.append(front, back); stage.appendChild(inner);
+        stage.addEventListener('click', () => inner.classList.toggle('flipped'));
+        stage.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); inner.classList.toggle('flipped'); } });
+        bioGrid.appendChild(stage);
+      });
+    }
 
     // Quiz
-    const quiz = [
-      {
-        q: "According to Samapti Ma'am's PW philosophy, what creates real confidence in studies?",
-        opts: ["Memorizing without understanding", "Strong basics + clear understanding", "Skipping NCERT diagrams", "Panic-reading at 3 AM"],
-        correct: 1,
-        note: "Strong basics + clear understanding = real confidence! 💡"
-      },
-      {
-        q: "Which iconic handwritten-style Zoology book is loved by NEET aspirants & authored by Samapti Ma'am?",
-        opts: ["Zoology Med Easy", "Calculus Express", "Organic Shortcut", "Thermodynamics Lite"],
-        correct: 0,
-        note: "Zoology Med Easy flowcharts save the day before every test! 📘"
-      },
-      {
-        q: "Why is a December 31 birthday extra legendary?",
-        opts: ["The whole world counts down with fireworks", "Double excuse for cake", "Every New Year starts one level wiser", "All of the above!"],
-        correct: 3,
-        note: "Midnight fireworks? Clearly thrown for Ma'am! 🎆"
-      },
-      {
-        q: "What happens to a student's ECG when a tough Human Physiology topic finally clicks?",
-        opts: ["Flatline", "Pure relief & happy peaks!", "Instant nap", "Lost notes"],
-        correct: 1,
-        note: "Healthy rhythm restored — syllabus stress dropped to zero! ❤️"
-      },
-      {
-        q: "Final check: What score does Samapti Sinha Mahapatra Ma'am deserve?",
-        opts: ["10 / 10", "100 / 10", "∞ / 10", "720 / 720!"],
-        correct: -1,
-        note: "Every answer is right — full marks! 🏆"
-      }
-    ];
-    let qIdx = 0, qScore = 0, qLocked = false;
     function renderQuiz() {
+      const quiz = I18N[lang].quiz;
       const badge = document.getElementById('quizBadge');
       const bar = document.getElementById('quizBar');
       const body = document.getElementById('quizBody');
       body.innerHTML = '';
       if (qIdx >= quiz.length) {
-        badge.textContent = `Done • ${qScore} / ${quiz.length}`;
+        badge.textContent = `${lang === 'hi' ? 'Ho Gaya' : 'Done'} • ${qScore} / ${quiz.length}`;
         bar.style.width = '100%';
         const box = document.createElement('div');
         box.style.cssText = 'text-align:center; padding:18px 0; display:flex; flex-direction:column; align-items:center; gap:10px;';
         const e = document.createElement('div'); e.style.fontSize = '50px'; e.textContent = '🏆';
-        const h = document.createElement('h3'); h.style.margin = '0'; h.textContent = `You scored ${qScore} / ${quiz.length}!`;
-        const p = document.createElement('p'); p.style.cssText = 'margin:0; color:var(--muted);'; p.textContent = "Certified #1 Samapti Ma'am Fan Club Member!";
+        const h = document.createElement('h3'); h.style.margin = '0'; h.textContent = lang === 'hi' ? `Wah! Aapka score: ${qScore} / ${quiz.length}!` : `You scored ${qScore} / ${quiz.length}!`;
+        const p = document.createElement('p'); p.style.cssText = 'margin:0; color:var(--muted);'; p.textContent = lang === 'hi' ? "Certified #1 Samapti Ma'am Fan Club Member!" : "Certified #1 Samapti Ma'am Fan Club Member!";
         const r = document.createElement('div'); r.style.cssText = 'display:flex; gap:10px; flex-wrap:wrap; justify-content:center;';
-        const rep = document.createElement('button'); rep.type = 'button'; rep.textContent = 'Replay Quiz';
+        const rep = document.createElement('button'); rep.type = 'button'; rep.textContent = lang === 'hi' ? 'Phir Khelo' : 'Replay Quiz';
         rep.addEventListener('click', () => { qIdx = 0; qScore = 0; qLocked = false; renderQuiz(); });
-        const cel = document.createElement('button'); cel.type = 'button'; cel.className = 'btn-primary'; cel.textContent = '🎆 Fireworks!';
+        const cel = document.createElement('button'); cel.type = 'button'; cel.className = 'btn-primary'; cel.textContent = lang === 'hi' ? '🎆 Patakhe Phodo!' : '🎆 Fireworks!';
         cel.addEventListener('click', dualFireworks);
         r.append(rep, cel); box.append(e, h, p, r); body.appendChild(box);
         return;
@@ -1316,9 +1377,9 @@
           else { b.classList.add('wrong'); if (grid.children[item.correct]) grid.children[item.correct].classList.add('right'); }
           badge.textContent = `Q ${qIdx + 1} / ${quiz.length} • Score ${qScore}`;
           fb.innerHTML = '';
-          const sp = document.createElement('span'); sp.textContent = (ok ? 'Nice! ' : 'Close! ') + item.note;
+          const sp = document.createElement('span'); sp.textContent = (ok ? (lang === 'hi' ? 'Mast! ' : 'Nice! ') : (lang === 'hi' ? 'Koi nahi! ' : 'Close! ')) + item.note;
           const nx = document.createElement('button'); nx.type = 'button'; nx.className = 'btn-primary btn-sm';
-          nx.textContent = qIdx === quiz.length - 1 ? 'See Result →' : 'Next →';
+          nx.textContent = qIdx === quiz.length - 1 ? (lang === 'hi' ? 'Result Dekho →' : 'See Result →') : (lang === 'hi' ? 'Agla Sawaal →' : 'Next →');
           nx.addEventListener('click', () => { qIdx++; qLocked = false; if (qIdx >= quiz.length) dualFireworks(); renderQuiz(); });
           fb.append(sp, nx); fb.style.display = 'flex';
         });
@@ -1327,7 +1388,6 @@
       body.append(q, grid, fb);
     }
 
-    // Load live repo data & dropped-in photo
     async function initData() {
       try {
         const [wRes, sRes] = await Promise.all([
@@ -1338,22 +1398,11 @@
         if (sRes.ok) {
           const st = await sRes.json();
           if (st.hasPhoto && st.photoFile) setPhoto(`./${st.photoFile}`);
-          if (!forcePreviewLive) {
-            const live = st.mode === 'birthday_live' || Date.now() >= BIRTHDAY_MS;
-            document.getElementById('modeDot').classList.toggle('live', live);
-            document.getElementById('modeText').textContent = live
-              ? `LIVE CELEBRATION${st.releaseTag ? ' • ' + st.releaseTag : ''}`
-              : 'Countdown active • Auto-release Dec 31 00:00 IST';
-          }
         }
-      } catch {
-        document.getElementById('modeText').textContent = 'Offline preview mode';
-      }
-      renderWall();
-      drawPoster();
+      } catch {}
+      applyLang();
     }
 
-    renderQuiz();
     initData();
   </script>
 </body>

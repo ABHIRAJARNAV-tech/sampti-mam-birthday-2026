@@ -11,7 +11,7 @@ const README_PATH = path.join(ROOT, 'README.md');
 
 const HONOREE = 'Samapti Sinha Mahapatra';
 const SUBJECT_BADGE = 'ZOOLOGY • PHYSICS WALLAH (PW)';
-const TAGLINE = 'Strong basics + clear understanding = real confidence in studies.';
+const TAGLINE = 'Strong basics + clear understanding = asli confidence!';
 const BIRTHDAY_ISO = '2026-12-31T00:00:00+05:30';
 const BIRTHDAY_MS = new Date(BIRTHDAY_ISO).getTime();
 
@@ -67,7 +67,7 @@ function wrapText(text, maxChars = 54, maxLines = 2) {
 function formatCountdown(nowMs) {
   const diff = BIRTHDAY_MS - nowMs;
   if (diff <= 0) {
-    return { live: true, label: 'BIRTHDAY LIVE 🎉', detail: 'Celebrating Dec 31, 2026 (IST)' };
+    return { live: true, label: 'AAJ BIRTHDAY HAI! 🎉', detail: '31 Dec 2026 (IST) Celebration Live' };
   }
   const totalMins = Math.ceil(diff / 60000);
   const days = Math.floor(totalMins / (60 * 24));
@@ -76,7 +76,7 @@ function formatCountdown(nowMs) {
   const parts = [];
   if (days > 0) parts.push(`${days}d`);
   parts.push(`${hours}h`, `${mins}m`);
-  return { live: false, label: parts.join(' '), detail: 'Countdown to Midnight IST (Dec 31)' };
+  return { live: false, label: parts.join(' '), detail: '12 AM IST Tak Countdown (Dec 31)' };
 }
 
 function formatIstTimestamp(date) {
@@ -98,11 +98,11 @@ function formatIstTimestamp(date) {
 function buildLiveSvg({ state, countdown, wishes, now }) {
   const isLive = state.mode === 'birthday_live';
   const wishCount = wishes.length;
-  const latestWish = wishes[0] || { emoji: '🎂', name: 'Students', message: `Happy Birthday, ${HONOREE} Ma'am!` };
-  const statusPill = isLive ? '● LIVE CELEBRATION' : '● COUNTDOWN ACTIVE';
+  const latestWish = wishes[0] || { emoji: '🎂', name: 'Students', message: `Janamdin Mubarak ho, ${HONOREE} Ma'am!` };
+  const statusPill = isLive ? '● CELEBRATION LIVE HAI' : '● COUNTDOWN CHALU HAI';
   const pillColor = isLive ? '#34d399' : '#fbbf24';
-  const mainStat = isLive ? "IT'S BIRTHDAY TIME!" : countdown.label;
-  const subStat = isLive ? 'Happy Birthday & Happy New Year 2027' : countdown.detail;
+  const mainStat = isLive ? 'AAJ BIRTHDAY HAI!' : countdown.label;
+  const subStat = isLive ? 'Janamdin Mubarak & Happy New Year 2027' : countdown.detail;
   const accentA = isLive ? '#fb7185' : '#38bdf8';
   const accentB = isLive ? '#fde047' : '#a78bfa';
   const accentC = '#2dd4bf';
@@ -152,7 +152,6 @@ function buildLiveSvg({ state, countdown, wishes, now }) {
   <rect width="900" height="330" rx="22" fill="url(#glow2)"/>
   <rect x="1" y="1" width="898" height="328" rx="21" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="1.5"/>
 
-  <!-- Decorative DNA Double Helix (Zoology motif) -->
   <g opacity="0.26" stroke-linecap="round">
     <path d="M778 26 C818 52, 818 82, 778 108 C738 134, 738 164, 778 190 C818 216, 818 246, 778 272" fill="none" stroke="${accentC}" stroke-width="2.6"/>
     <path d="M842 26 C802 52, 802 82, 842 108 C882 134, 882 164, 842 190 C802 216, 802 246, 842 272" fill="none" stroke="${accentA}" stroke-width="2.6"/>
@@ -168,27 +167,23 @@ function buildLiveSvg({ state, countdown, wishes, now }) {
   <circle class="star-b" cx="732" cy="80" r="1.8" fill="#f9a8d4"/>
   <circle class="star" cx="655" cy="96" r="1.7" fill="#6ee7b7"/>
 
-  <!-- Status Pill & Subject Badge -->
-  <rect x="34" y="28" width="194" height="28" rx="14" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.16)"/>
+  <rect x="34" y="28" width="210" height="28" rx="14" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.16)"/>
   <text x="50" y="47" font-size="11.5" font-weight="700" fill="${pillColor}" class="mono">${escapeXml(statusPill)}</text>
 
-  <rect x="240" y="28" width="246" height="28" rx="14" fill="rgba(45,212,191,0.12)" stroke="rgba(45,212,191,0.34)"/>
-  <text x="256" y="47" font-size="11" font-weight="700" fill="#5eead4" class="mono">${escapeXml(SUBJECT_BADGE)}</text>
+  <rect x="256" y="28" width="246" height="28" rx="14" fill="rgba(45,212,191,0.12)" stroke="rgba(45,212,191,0.34)"/>
+  <text x="272" y="47" font-size="11" font-weight="700" fill="#5eead4" class="mono">${escapeXml(SUBJECT_BADGE)}</text>
 
-  <!-- Main Heading -->
-  <text x="34" y="100" font-size="33" fill="url(#titleGrad)" class="title">Happy Birthday, Samapti Sinha Mahapatra! 🎂</text>
-  <text x="34" y="128" font-size="14" fill="#cbd5e1" class="sans">"${escapeXml(TAGLINE)}"</text>
+  <text x="34" y="100" font-size="31" fill="url(#titleGrad)" class="title">Janamdin Mubarak, Samapti Ma'am! 🎂</text>
+  <text x="34" y="128" font-size="14" fill="#cbd5e1" class="sans">Samapti Sinha Mahapatra • "${escapeXml(TAGLINE)}"</text>
 
-  <!-- Animated ECG Pulse -->
   <path class="ecg" d="M34 156 H200 L216 138 L232 174 L248 144 L264 156 H430 L444 142 L458 168 L472 156 H640" fill="none" stroke="${accentC}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
 
-  <!-- Stat Cards -->
   <rect x="34" y="186" width="300" height="80" rx="14" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.12)"/>
   <text x="52" y="210" font-size="10.5" fill="#94a3b8" class="mono">${escapeXml(subStat.toUpperCase())}</text>
   <text x="52" y="244" font-size="24" font-weight="800" fill="#f8fafc" class="title">${escapeXml(mainStat)}</text>
 
   <rect x="350" y="186" width="128" height="80" rx="14" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.12)"/>
-  <text x="368" y="210" font-size="10.5" fill="#94a3b8" class="mono">WISHES</text>
+  <text x="368" y="210" font-size="10.5" fill="#94a3b8" class="mono">DIL SE WISHES</text>
   <text x="368" y="244" font-size="26" font-weight="800" fill="${accentA}" class="title">${wishCount}</text>
 
   <rect x="494" y="186" width="270" height="80" rx="14" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.12)"/>
@@ -196,8 +191,7 @@ function buildLiveSvg({ state, countdown, wishes, now }) {
   <text x="512" y="230" font-size="12" fill="#e2e8f0" class="sans">${escapeXml(quoteLines[0] || '')}</text>
   <text x="512" y="248" font-size="12" fill="#e2e8f0" class="sans">${escapeXml(quoteLines[1] || '')}</text>
 
-  <!-- Footer -->
-  <text x="34" y="302" font-size="11.5" fill="#94a3b8" class="mono">Dec 31, 2026 • Auto-synced via GitHub Actions • Open an Issue to sign the wall</text>
+  <text x="34" y="302" font-size="11.5" fill="#94a3b8" class="mono">Dec 31, 2026 • GitHub Actions Se Auto-Sync • Wish add karne ke liye Issue kholo</text>
   <text x="866" y="302" text-anchor="end" font-size="11.5" fill="#64748b" class="mono">${escapeXml(updatedText)}</text>
 </svg>
 `;
@@ -234,13 +228,13 @@ function buildPosterSvg({ wishes }) {
   </style>
   <rect width="800" height="700" rx="28" fill="url(#pbg)"/>
   <rect x="20" y="20" width="760" height="660" rx="22" fill="none" stroke="rgba(253,224,71,0.34)" stroke-width="2" stroke-dasharray="8 6"/>
-  <text x="400" y="84" text-anchor="middle" font-size="13" letter-spacing="3.5" fill="#fde047" class="mono">DECEMBER 31, 2026 • ${escapeXml(SUBJECT_BADGE)}</text>
-  <text x="400" y="144" text-anchor="middle" font-size="42" font-weight="800" fill="url(#pgold)" class="sans">Happy Birthday</text>
-  <text x="400" y="192" text-anchor="middle" font-size="31" font-weight="700" fill="#f8fafc" class="sans">${escapeXml(HONOREE)} Ma'am! 🎂</text>
+  <text x="400" y="84" text-anchor="middle" font-size="13" letter-spacing="3.5" fill="#fde047" class="mono">31 DECEMBER 2026 • ${escapeXml(SUBJECT_BADGE)}</text>
+  <text x="400" y="144" text-anchor="middle" font-size="40" font-weight="800" fill="url(#pgold)" class="sans">Janamdin Mubarak Ho</text>
+  <text x="400" y="192" text-anchor="middle" font-size="30" font-weight="700" fill="#f8fafc" class="sans">${escapeXml(HONOREE)} Ma'am! 🎂</text>
   <text x="400" y="224" text-anchor="middle" font-size="13.5" fill="#cbd5e1" class="sans">"${escapeXml(TAGLINE)}"</text>
   <path d="M210 252 H350 L365 236 L380 268 L396 244 L410 252 H590" fill="none" stroke="#2dd4bf" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
 ${cardsSvg}
-  <text x="400" y="654" text-anchor="middle" font-size="13" fill="#cbd5e1" class="mono">${wishes.length} heartfelt ${wishes.length === 1 ? 'wish' : 'wishes'} collected • Wishing you a brilliant 2027!</text>
+  <text x="400" y="654" text-anchor="middle" font-size="13" fill="#cbd5e1" class="mono">${wishes.length} dil se ${wishes.length === 1 ? 'wish' : 'wishes'} • 2027 sabse best rahe, Ma'am!</text>
 </svg>
 `;
 }
@@ -250,8 +244,8 @@ function updateReadme({ state, countdown, wishes }) {
   let readme = fs.readFileSync(README_PATH, 'utf8');
 
   const statusLine = state.mode === 'birthday_live'
-    ? `> **🎉 IT'S BIRTHDAY TIME!** Honoring **${HONOREE}** (${SUBJECT_BADGE}) · Wishes: **${wishes.length}**${state.releaseTag ? ` · Release: \`${state.releaseTag}\`` : ''}`
-    : `> **⏳ Countdown to Midnight IST (Dec 31):** \`${countdown.label}\` remaining · **${HONOREE}** (${SUBJECT_BADGE}) · Wishes: **${wishes.length}**`;
+    ? `> **🎉 AAJ BIRTHDAY HAI!** Honoring **${HONOREE}** (${SUBJECT_BADGE}) · Dil se wishes: **${wishes.length}**${state.releaseTag ? ` · Release: \`${state.releaseTag}\`` : ''}`
+    : `> **⏳ 12 AM IST Tak Countdown (Dec 31):** \`${countdown.label}\` baaki hai · **${HONOREE}** (${SUBJECT_BADGE}) · Wishes: **${wishes.length}**`;
 
   const statusRegex = /<!-- STATUS_BADGE_START -->[\s\S]*?<!-- STATUS_BADGE_END -->/;
   if (statusRegex.test(readme)) {
@@ -268,9 +262,9 @@ function updateReadme({ state, countdown, wishes }) {
   });
 
   const tableBlock = [
-    '| Sticker | Name | Batch / Role | Message |',
+    '| Sticker | Naam | Batch / Role | Dil Se Message |',
     '| :---: | :--- | :--- | :--- |',
-    ...(rows.length ? rows : ['| 🎉 | *No wishes yet* | — | Open a GitHub Issue to be the first! |'])
+    ...(rows.length ? rows : ['| 🎉 | *Abhi koi wish nahi* | — | GitHub Issue kholke sabse pehle wish karo! |'])
   ].join('\n');
 
   const wishesRegex = /<!-- WISHES_START -->[\s\S]*?<!-- WISHES_END -->/;
@@ -305,8 +299,9 @@ function main() {
     subject: 'Zoology',
     platform: 'Physics Wallah (PW)',
     tagline: TAGLINE,
+    theme: 'hinglish',
     birthdayIso: BIRTHDAY_ISO,
-    birthdayLabel: 'December 31, 2026 (IST)',
+    birthdayLabel: '31 December 2026 (IST)',
     mode,
     wishCount: wishes.length,
     hasPhoto: Boolean(photoFile),
@@ -321,7 +316,7 @@ function main() {
   fs.writeFileSync(POSTER_SVG_PATH, buildPosterSvg({ wishes }), 'utf8');
   updateReadme({ state: nextState, countdown, wishes });
 
-  console.log(`Generated live card (mode=${mode}, wishes=${wishes.length}, countdown=${countdown.label}, photo=${photoFile || 'emblem'})`);
+  console.log(`Generated Hinglish live card (mode=${mode}, wishes=${wishes.length}, countdown=${countdown.label}, photo=${photoFile || 'emblem'})`);
 }
 
 main();

@@ -3,57 +3,44 @@
 ![Samapti Sinha Mahapatra Birthday Tribute Live Card](./assets/live-status-card.svg)
 
 <!-- STATUS_BADGE_START -->
-> **⏳ Countdown to Midnight IST (Dec 31):** `1h 45m` remaining · **Samapti Sinha Mahapatra** (ZOOLOGY • PHYSICS WALLAH (PW)) · Wishes: **3**
+> **⏳ 12 AM IST Tak Countdown (Dec 31):** `1h 26m` baaki hai · **Samapti Sinha Mahapatra** (ZOOLOGY • PHYSICS WALLAH (PW)) · Wishes: **3**
 <!-- STATUS_BADGE_END -->
 
-**[Open Live Tribute Site](https://abhirajarnav-tech.github.io/sampti-mam-birthday-2026/)** · **[Sign the Birthday Wall](https://github.com/ABHIRAJARNAV-tech/sampti-mam-birthday-2026/issues/new?template=birthday-wish.yml)** · **[PW Store](https://store.pw.live/pages/samapti-sinha-mam)** · **[YouTube](https://www.youtube.com/@samaptisinhamahapatra123)**
+**[Live Website Kholo](https://abhirajarnav-tech.github.io/sampti-mam-birthday-2026/)** · **[Apni Wish Bhejo](https://github.com/ABHIRAJARNAV-tech/sampti-mam-birthday-2026/issues/new?template=birthday-wish.yml)** · **[PW Store](https://store.pw.live/pages/samapti-sinha-mam)** · **[YouTube](https://www.youtube.com/@samaptisinhamahapatra123)**
 
 </div>
 
 ---
 
-## Features (v2.0 — Zoology • PW Edition)
+## Kya Khaas Hai Is Birthday Site Mein? (Hinglish Theme v2.1)
 
-Honoring **Samapti Sinha Mahapatra** (**Zoology Educator, Physics Wallah / PW**) on **December 31, 2026**:
+**Samapti Sinha Mahapatra Ma'am** (**Zoology Educator • Physics Wallah / PW**) ke **31 December 2026** birthday ke liye dil se banayi gayi automated tribute site:
 
-- **Interactive Birthday Cake** — 5 flickering candles you can tap individually or blow out all at once, triggering smoke puffs, a built-in Web Audio API "Happy Birthday" chime, and dual fireworks!
-- **1080×1350 PNG Poster Studio** — generate and download an Instagram/WhatsApp-ready birthday poster right in your browser (3 themes, custom wish, optional photo).
-- **Easy Photo Support (No Login/Scraping)** — tap the **📷** icon on the live site to pick any photo locally from your phone/PC, **OR** drop `assets/maam-photo.jpg` (`.png` / `.webp`) into this repo and GitHub Actions deploys it automatically!
-- **Zoology "Thank You" Flashcards** — 6 interactive flip-cards linking NCERT Zoology units to teacher gratitude.
-- **2-Way Signature Wall** — post instantly on-screen (no login) *or* click **Post Forever (GitHub)** to open a pre-filled Issue Form that our bot automatically publishes!
-- **5-Question Quiz & Secret ECG Easter Egg** — plus a **Preview Dec 31** toggle (`?celebrate=true`).
-
----
-
-## GitHub Actions Automations (Zero Servers)
-
-1. **Midnight IST Birthday Release Bot** (`.github/workflows/birthday-midnight-release.yml`)
-   - Runs at `30 18 30 12 *` UTC (**00:00 IST on Dec 31, 2026**).
-   - Switches `data/celebration-state.json` to `birthday_live`, updates the live DNA/ECG SVG card, and publishes GitHub Release `v2026.12.31-birthday` with posters attached.
-2. **Issue-to-Signature-Wall Bot** (`.github/workflows/sign-wall.yml`)
-   - Sanitizes new **Birthday Wish** issues, updates `data/wishes.json`, SVGs, and this README table, posts a thank-you reply, and closes the issue.
-3. **Live Animated SVG Card Sync** (`.github/workflows/countdown-sync.yml`)
-   - Regenerates `assets/live-status-card.svg` and `assets/birthday-poster.svg` every 30 minutes on Dec 30–31 and on wish updates.
-4. **Validation & GitHub Pages Deploy** (`.github/workflows/deploy-pages.yml`)
-   - Runs `scripts/validate.mjs` and deploys the app + live JSON/SVG assets + optional `assets/maam-photo.*` to GitHub Pages.
+- **Hinglish Default + EN Toggle** — poori site warm PW-style Hinglish mein hai (aur upar ek click mein `English` switch bhi!).
+- **Mom Batti Bujhao (Interactive Cake)** — 5 jalte hue candles pe tap karo ya ek saath bujhao → smoke, dual patakhe, aur built-in Web Audio *"Happy Birthday"* tune!
+- **1080×1350 PNG Poster Studio** — WhatsApp Status / Instagram Story ke liye apna photo + wish daal ke HD PNG card 1 click mein download karo.
+- **Aasaan Photo Option** — live site pe **📷** button dabaake apne phone se photo lagao, *ya* GitHub repo ke `assets/` folder mein `maam-photo.jpg` upload kar do (bot apne aap deploy kar dega!).
+- **Zoology "Thank You" Flashcards** — 6 flip-cards jo NCERT Zoology chapters ko Ma'am ki teaching se jodte hain.
+- **2-Way Dil Ki Wall** — bina login turant screen pe wish lagao, *ya* 1 click mein pre-filled GitHub Issue kholke hamesha ke liye wall pe publish karo!
+- **Masti Quiz & Secret ECG Heart Egg** — saath mein **Dec 31 Preview** button (`?celebrate=true`).
 
 ---
 
-## Adding Ma'am's Photo Permanently (Optional)
+## GitHub Actions Automations (Zero Server!)
 
-Instagram blocks automated photo downloads without login. To display her photo permanently for everyone:
-1. Save a photo you have permission to use as **`assets/maam-photo.jpg`** (or `.png` / `.webp`).
-2. Upload it to this repository's `assets/` folder on GitHub (via **Add file → Upload files**).
-3. GitHub Actions automatically detects it, sets `"hasPhoto": true`, and deploys it to the hero portrait, flip card, and PNG Poster Studio!
+1. **Midnight IST Birthday Release Bot** (`.github/workflows/birthday-midnight-release.yml`) — Theek `30 18 30 12 *` UTC (**raat 12:00 baje IST, 31 Dec**) pe `birthday_live` mode ON karta hai aur GitHub Release `v2026.12.31-birthday` publish karta hai.
+2. **Issue-to-Wall Bot** (`.github/workflows/sign-wall.yml`) — Issue submit karte hi wish validate hoti hai, `data/wishes.json` + SVG cards + README update hota hai, bot thank-you reply karke issue close kar deta hai.
+3. **Live Animated SVG Sync** (`.github/workflows/countdown-sync.yml`) — Har 30 min (Dec 30–31) aur naye wish / `assets/maam-photo.*` aane pe DNA/ECG live SVG cards refresh hote hain.
+4. **Validation & Pages Deploy** (`.github/workflows/deploy-pages.yml`) — Checks run karke site + fresh JSON/SVGs ko GitHub Pages pe live karta hai.
 
 ---
 
-## Signature Wall
+## Dil Ki Wall (Signature Wall)
 
 <!-- WISHES_START -->
-| Sticker | Name | Batch / Role | Message |
+| Sticker | Naam | Batch / Role | Dil Se Message |
 | :---: | :--- | :--- | :--- |
-| 🎂 | **Abhiraj** | Creator • NEET 2028 | Happy Birthday, Samapti Sinha Mahapatra Ma'am! Thank you for making Zoology simple, logical, and genuinely fun to learn. Wishing you good health and a brilliant 2027! |
-| 🩺 | **Sample Student A** *(sample)* | Sample • Arjuna NEET | Strong basics + clear understanding = real confidence in Zoology! Thank you for always motivating us, Ma'am. Tap '+ Write a Wish' to add your real note! |
-| ✨ | **Sample Student B** *(sample)* | Sample • Yakeen NEET | A Dec 31 birthday means the whole world counts down with fireworks! Wishing endless smiles and proud moments to our favorite PW Zoology teacher! |
+| 🎂 | **Abhiraj** | Creator • NEET 2028 | Janamdin Mubarak ho, Samapti Sinha Mahapatra Ma'am! Aapne Zoology ko itna aasaan aur mazedar bana diya ki padhne mein sach mein maza aata hai. Sehat, khushiyan aur dher saari smiles hamesha aapke saath rahein — Happy 2027! |
+| 🩺 | **Sample Student A** *(sample)* | Sample • Arjuna NEET | Strong basics + clear understanding = asli confidence! Thank you Ma'am humein hamesha motivate karne ke liye. Apni asli wish add karne ke liye 'Wish Likho' pe tap karo! |
+| ✨ | **Sample Student B** *(sample)* | Sample • Yakeen NEET | 31 Dec birthday ka matlab poori duniya patakhe aur countdown ke saath celebrate karti hai! Aapko dil se Happy Birthday, humari favorite PW Zoology Ma'am! |
 <!-- WISHES_END -->

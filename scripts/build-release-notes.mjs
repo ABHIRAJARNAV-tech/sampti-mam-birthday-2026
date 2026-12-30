@@ -10,23 +10,23 @@ const realWishes = wishes.filter(w => !w.sample);
 const listToShow = realWishes.length ? realWishes : wishes;
 
 const lines = [
-  '# 🎂 Happy Birthday, Samapti Sinha Mahapatra Ma\'am! (Dec 31, 2026)',
+  "# 🎂 Janamdin Mubarak Ho, Samapti Sinha Mahapatra Ma'am! (31 Dec 2026)",
   '',
   '**Zoology Educator • Physics Wallah (PW)**  ',
-  '*"Strong basics + clear understanding = real confidence in studies."*',
+  '*"Strong basics + clear understanding = asli confidence!"*',
   '',
-  'Published automatically at **00:00 IST (18:30 UTC Dec 30)** by GitHub Actions 🎉',
+  'Theek **raat 12:00 baje IST (18:30 UTC Dec 30)** GitHub Actions bot dwara auto-publish kiya gaya 🎉',
   '',
-  `Total wishes collected on the wall: **${wishes.length}** (${realWishes.length} signed, ${wishes.length - realWishes.length} sample)`,
+  `Wall pe total wishes: **${wishes.length}** (${realWishes.length} asli, ${wishes.length - realWishes.length} sample)`,
   '',
-  '## 💌 Birthday Wishes Snapshot',
+  '## 💌 Dil Se Wishes Snapshot',
   '',
   ...listToShow.map(w => `> ${w.emoji} "${w.message}"  \n> — **${w.name}**${w.tag ? ` (${w.tag})` : ''}\n`),
   '---',
   '',
-  'Want to add your own wish? Open a **Sign the Birthday Wall** issue in this repository and the bot publishes it automatically!'
+  'Apni wish add karni hai? Bas **Birthday Wish** issue submit karo — humara bot apne aap wall pe laga dega!'
 ];
 
 fs.mkdirSync(path.dirname(outPath), { recursive: true });
 fs.writeFileSync(outPath, lines.join('\n') + '\n', 'utf8');
-console.log(`Release notes written to ${outPath}`);
+console.log(`Hinglish release notes written to ${outPath}`);
