@@ -3,7 +3,7 @@
 ![Sampti Ma'am Birthday Tribute Live Card](./assets/live-status-card.svg)
 
 <!-- STATUS_BADGE_START -->
-> **⏳ Countdown to Midnight IST (Dec 31):** `1h 56m` remaining · Wishes signed: **3**
+> **⏳ Countdown to Midnight IST (Dec 31):** `1h 55m` remaining · Wishes signed: **3**
 <!-- STATUS_BADGE_END -->
 
 **[Sign the Birthday Wall](https://github.com/ABHIRAJARNAV-tech/sampti-mam-birthday-2026/issues/new?template=birthday-wish.yml)** · **[Open Live Tribute Site](https://abhirajarnav-tech.github.io/sampti-mam-birthday-2026/)** · **[View Poster SVG](./assets/birthday-poster.svg)**
