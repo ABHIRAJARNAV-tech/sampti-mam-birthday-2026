@@ -1,0 +1,62 @@
+name: Validate & Deploy Tribute Site
+
+on:
+  push:
+    branches: [main]
+  workflow_run:
+    workflows: ["Sign Birthday Wall Automation", "Midnight IST Birthday Release Bot"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Validate data, SVGs, and site
+        run: node scripts/validate.mjs
+
+      - name: Bundle static site with live data and SVG assets
+        run: |
+          rm -rf _site
+          mkdir -p _site/data _site/assets
+          cp -r site/. _site/
+          cp data/wishes.json _site/data/wishes.json
+          cp data/celebration-state.json _site/data/celebration-state.json
+          cp assets/live-status-card.svg _site/assets/live-status-card.svg
+          cp assets/birthday-poster.svg _site/assets/birthday-poster.svg
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

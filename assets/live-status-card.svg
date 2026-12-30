@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="310" viewBox="0 0 880 310" role="img" aria-label="Sampti Ma'am Birthday Tribute Live Card">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1021"/>
+      <stop offset="50%" stop-color="#131936"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#a78bfa"/>
+      <stop offset="100%" stop-color="#2dd4bf"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="15%" cy="18%" r="48%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="88%" cy="82%" r="50%">
+      <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <style>
+    .title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-weight: 800; }
+    .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .star { animation: twinkle 3.2s ease-in-out infinite; }
+    .star-b { animation: twinkle 4.1s ease-in-out 1.1s infinite; }
+    .star-c { animation: twinkle 2.8s ease-in-out 0.6s infinite; }
+    .ecg {
+      stroke-dasharray: 280;
+      stroke-dashoffset: 280;
+      animation: drawPulse 3.4s linear infinite;
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.25; transform: scale(0.9); }
+      50% { opacity: 0.95; transform: scale(1.15); }
+    }
+    @keyframes drawPulse {
+      0% { stroke-dashoffset: 280; opacity: 0.25; }
+      45% { stroke-dashoffset: 0; opacity: 1; }
+      85% { stroke-dashoffset: 0; opacity: 0.9; }
+      100% { stroke-dashoffset: -280; opacity: 0.2; }
+    }
+  </style>
+
+  <!-- Background -->
+  <rect width="880" height="310" rx="20" fill="url(#bg)"/>
+  <rect width="880" height="310" rx="20" fill="url(#glow1)"/>
+  <rect width="880" height="310" rx="20" fill="url(#glow2)"/>
+  <rect x="1" y="1" width="878" height="308" rx="19" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="1.5"/>
+
+  <!-- Twinkling Stars -->
+  <circle class="star" cx="760" cy="48" r="2.2" fill="#fde68a"/>
+  <circle class="star-b" cx="812" cy="76" r="1.8" fill="#f9a8d4"/>
+  <circle class="star-c" cx="718" cy="84" r="1.6" fill="#93c5fd"/>
+  <circle class="star" cx="655" cy="42" r="2" fill="#6ee7b7"/>
+  <circle class="star-b" cx="834" cy="142" r="2.1" fill="#fde68a"/>
+  <circle class="star-c" cx="690" cy="252" r="1.8" fill="#c4b5fd"/>
+
+  <!-- Top Pill -->
+  <rect x="34" y="28" width="194" height="28" rx="14" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.16)"/>
+  <text x="50" y="47" font-size="11.5" font-weight="700" fill="#f59e0b" class="mono">● COUNTDOWN ACTIVE</text>
+
+  <!-- Top Right Date Tag -->
+  <text x="846" y="47" text-anchor="end" font-size="12" fill="#94a3b8" class="mono">DEC 31, 2026 • IST</text>
+
+  <!-- Main Title -->
+  <text x="34" y="102" font-size="38" fill="url(#titleGrad)" class="title">Happy Birthday, Sampti Ma'am! 🎂</text>
+  <text x="34" y="130" font-size="15" fill="#cbd5e1" class="sans">Automated Tribute Site • Live Signature Wall • Midnight IST Release Bot</text>
+
+  <!-- Animated Bio / ECG Pulse Line -->
+  <path class="ecg" d="M34 156 H190 L205 138 L220 172 L236 146 L250 156 H410 L422 144 L434 166 L446 156 H580" fill="none" stroke="#2dd4bf" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Stat Card 1: Countdown / Live Status -->
+  <rect x="34" y="182" width="320" height="72" rx="14" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.12)"/>
+  <text x="52" y="205" font-size="11" fill="#94a3b8" class="mono">COUNTDOWN TO MIDNIGHT IST (DEC 31)</text>
+  <text x="52" y="236" font-size="24" font-weight="800" fill="#f8fafc" class="title">1h 56m</text>
+
+  <!-- Stat Card 2: Wishes Signed -->
+  <rect x="370" y="182" width="170" height="72" rx="14" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.12)"/>
+  <text x="388" y="205" font-size="11" fill="#94a3b8" class="mono">WISHES SIGNED</text>
+  <text x="388" y="236" font-size="24" font-weight="800" fill="#38bdf8" class="title">3</text>
+
+  <!-- Stat Card 3: Latest Wish Preview -->
+  <rect x="556" y="182" width="290" height="72" rx="14" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.12)"/>
+  <text x="574" y="204" font-size="11" fill="#94a3b8" class="mono">LATEST FROM ABHIRAJ</text>
+  <text x="574" y="224" font-size="12" fill="#e2e8f0" class="sans">🎂 &quot;Happy Birthday, Sampti Ma&#39;am! Thank you for inspiring us</text>
+  <text x="574" y="241" font-size="12" fill="#e2e8f0" class="sans">and…</text>
+
+  <!-- Footer -->
+  <text x="34" y="286" font-size="11.5" fill="#94a3b8" class="mono">Auto-synced via GitHub Actions • Open an Issue to sign the wall</text>
+  <text x="846" y="286" text-anchor="end" font-size="11.5" fill="#64748b" class="mono">Updated: 30 Dec 2026, 10:04 pm IST</text>
+</svg>

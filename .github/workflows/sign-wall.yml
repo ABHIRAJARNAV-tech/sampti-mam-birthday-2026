@@ -1,0 +1,77 @@
+name: Sign Birthday Wall Automation
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: sign-wall
+  cancel-in-progress: false
+
+jobs:
+  publish-wish:
+    if: contains(github.event.issue.labels.*.name, 'birthday-wish') || startsWith(github.event.issue.title, '[Birthday Wish]')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Parse and sanitize wish from issue
+        id: parse
+        env:
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: node scripts/process-issue.mjs
+
+      - name: Regenerate live SVG cards and README
+        if: steps.parse.outputs.added == 'true'
+        run: |
+          node scripts/generate-card.mjs
+          node scripts/validate.mjs
+
+      - name: Commit updated wall
+        if: steps.parse.outputs.added == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/wishes.json data/celebration-state.json assets/live-status-card.svg assets/birthday-poster.svg README.md
+          git diff --cached --quiet && exit 0
+          git commit -m "feat(wall): add birthday wish #${{ github.event.issue.number }}"
+          git pull --rebase origin main
+          git push origin main
+
+      - name: Reply and close issue on success
+        if: steps.parse.outputs.added == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUM: ${{ github.event.issue.number }}
+          SIGNER: ${{ steps.parse.outputs.signer }}
+          EMOJI: ${{ steps.parse.outputs.emoji }}
+          TOTAL: ${{ steps.parse.outputs.total }}
+          REPO: ${{ github.repository }}
+        run: |
+          gh issue comment "$ISSUE_NUM" --repo "$REPO" --body "$EMOJI Thank you, **$SIGNER**! Your birthday wish for Sampti Ma'am has been added to the Signature Wall (total wishes: **$TOTAL**). View the updated wall in the README and on the live site shortly!"
+          gh issue edit "$ISSUE_NUM" --repo "$REPO" --add-label "signed-wall" || true
+          gh issue close "$ISSUE_NUM" --repo "$REPO" --reason completed
+
+      - name: Reply on validation issue
+        if: steps.parse.outputs.added != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUM: ${{ github.event.issue.number }}
+          REASON: ${{ steps.parse.outputs.reason }}
+          REPO: ${{ github.repository }}
+        run: |
+          gh issue comment "$ISSUE_NUM" --repo "$REPO" --body "⚠️ Could not add this wish automatically: $REASON"

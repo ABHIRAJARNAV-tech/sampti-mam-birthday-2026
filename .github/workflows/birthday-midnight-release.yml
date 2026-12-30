@@ -1,0 +1,72 @@
+name: Midnight IST Birthday Release Bot
+
+on:
+  schedule:
+    # 18:30 UTC on Dec 30 = 00:00 IST on Dec 31, 2026!
+    - cron: "30 18 30 12 *"
+  workflow_dispatch:
+    inputs:
+      force_celebrate:
+        description: "Force birthday_live mode even before midnight IST"
+        type: boolean
+        default: true
+      create_release:
+        description: "Publish GitHub Release v2026.12.31-birthday"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: birthday-release
+  cancel-in-progress: false
+
+jobs:
+  celebrate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Activate birthday_live mode & compile release notes
+        env:
+          FORCE_CELEBRATE: ${{ github.event_name == 'schedule' && 'true' || inputs.force_celebrate }}
+          RELEASE_TAG: ${{ (github.event_name == 'schedule' || inputs.create_release == true) && 'v2026.12.31-birthday' || '' }}
+        run: |
+          node scripts/generate-card.mjs
+          node scripts/build-release-notes.mjs release-notes.md
+          node scripts/validate.mjs
+
+      - name: Commit celebration state & live SVG
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/celebration-state.json assets/live-status-card.svg assets/birthday-poster.svg README.md
+          git diff --cached --quiet && echo "Already up to date." && exit 0
+          git commit -m "feat(birthday): activate Dec 31 IST live celebration mode!"
+          git pull --rebase origin main
+          git push origin main
+
+      - name: Publish Midnight Birthday Release
+        if: github.event_name == 'schedule' || inputs.create_release == true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          if gh release view v2026.12.31-birthday --repo "$REPO" >/dev/null 2>&1; then
+            echo "Release v2026.12.31-birthday already exists — updating notes."
+            gh release edit v2026.12.31-birthday --repo "$REPO" --notes-file release-notes.md
+          else
+            gh release create v2026.12.31-birthday \
+              --repo "$REPO" \
+              --title "🎂 Happy Birthday, Sampti Ma'am! (Dec 31, 2026)" \
+              --notes-file release-notes.md \
+              assets/birthday-poster.svg \
+              assets/live-status-card.svg
+          fi

@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, Sampti Ma'am! — Automated Tribute</title>
+  <meta name="description" content="An automated Dec 31 birthday tribute site for Sampti Ma'am with a live IST countdown, quiz, and GitHub Actions Signature Wall." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1021'/%3E%3Ctext x='32' y='43' font-size='34' text-anchor='middle'%3E%F0%9F%8E%82%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #0b1021;
+      --bg-grad: radial-gradient(circle at 12% 10%, rgba(251, 113, 133, 0.16), transparent 36%), radial-gradient(circle at 88% 8%, rgba(167, 139, 250, 0.16), transparent 38%), radial-gradient(circle at 50% 95%, rgba(45, 212, 191, 0.11), transparent 40%);
+      --card: rgba(19, 25, 54, 0.86);
+      --surface: rgba(15, 23, 42, 0.72);
+      --border: rgba(255, 255, 255, 0.13);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #fb7185;
+      --primary-ink: #0f172a;
+      --accent: #a78bfa;
+      --teal: #2dd4bf;
+      --gold: #fde047;
+      --ok: #34d399;
+      --err: #f87171;
+      --shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+    }
+    html[data-theme="light"] {
+      --bg: #fdf8f6;
+      --bg-grad: radial-gradient(circle at 12% 10%, rgba(244, 63, 94, 0.10), transparent 38%), radial-gradient(circle at 88% 8%, rgba(139, 92, 246, 0.10), transparent 38%), radial-gradient(circle at 50% 95%, rgba(20, 184, 166, 0.08), transparent 40%);
+      --card: rgba(255, 255, 255, 0.92);
+      --surface: rgba(248, 250, 252, 0.95);
+      --border: rgba(15, 23, 42, 0.12);
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #e11d48;
+      --primary-ink: #ffffff;
+      --accent: #7c3aed;
+      --teal: #0d9488;
+      --gold: #d97706;
+      --ok: #059669;
+      --err: #dc2626;
+      --shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg);
+      background-image: var(--bg-grad);
+      background-attachment: fixed;
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      display: inline-block;
+    }
+    .dot.live { background: var(--ok); box-shadow: 0 0 10px var(--ok); }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 20px;
+      align-items: center;
+    }
+    @media (max-width: 680px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-actions { flex-direction: row !important; flex-wrap: wrap; }
+    }
+    h1 {
+      margin: 8px 0 10px;
+      font-size: clamp(28px, 4.5vw, 42px);
+      line-height: 1.12;
+      background: linear-gradient(90deg, var(--primary), var(--accent), var(--teal));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .lead {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 560px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    button, .btn-link {
+      font: inherit;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      background: var(--surface);
+      color: var(--text);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.12s ease, border-color 0.15s ease, opacity 0.15s ease;
+    }
+    button:hover, .btn-link:hover { border-color: var(--primary); }
+    button:active, .btn-link:active { transform: scale(0.98); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      border-color: transparent;
+    }
+    .btn-sm { padding: 7px 12px; font-size: 12px; border-radius: 10px; }
+    .ecg-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+    .ecg-path {
+      stroke-dasharray: 220;
+      animation: pulse 2.6s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0% { stroke-dashoffset: 220; opacity: 0.4; }
+      55% { stroke-dashoffset: 0; opacity: 1; }
+      100% { stroke-dashoffset: 0; opacity: 0.7; }
+    }
+    .countdown-grid {
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    .cd-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+      text-align: center;
+    }
+    .cd-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: clamp(20px, 3vw, 28px);
+      font-weight: 800;
+    }
+    .cd-lbl { font-size: 12px; color: var(--muted); }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .tab-btn { white-space: nowrap; }
+    .tab-btn[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--primary-ink);
+      border-color: var(--primary);
+    }
+    .panel.hidden { display: none; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 760px) { .grid-3 { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+    .wish-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .wish-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .wish-emoji { font-size: 26px; line-height: 1; }
+    .wish-msg { margin: 0; font-size: 14px; }
+    .wish-foot {
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+    }
+    .pill {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .quiz-progress {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      margin: 14px 0 18px;
+    }
+    .quiz-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transition: width 0.28s ease;
+    }
+    .opt-btn {
+      width: 100%;
+      justify-content: flex-start;
+      text-align: left;
+      padding: 13px 16px;
+    }
+    .opt-btn.right { border-color: var(--ok); background: rgba(52, 211, 153, 0.16); }
+    .opt-btn.wrong { border-color: var(--err); background: rgba(248, 113, 113, 0.15); }
+    .feedback {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 14px;
+    }
+    .auto-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 640px) { .auto-list { grid-template-columns: 1fr; } }
+    .auto-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .auto-item h3 { margin: 0 0 4px; font-size: 14px; color: var(--teal); }
+    .auto-item p { margin: 0; font-size: 13px; color: var(--muted); }
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-bg.open { display: flex; }
+    .flip-stage { width: 100%; max-width: 440px; height: 290px; perspective: 1000px; cursor: pointer; }
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-inner.flipped { transform: rotateY(180deg); }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 22px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 12px;
+      box-shadow: var(--shadow);
+    }
+    .flip-back { transform: rotateY(180deg); border-color: var(--primary); justify-content: space-between; }
+    #toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 70;
+      background: var(--card);
+      border: 1px solid var(--primary);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      box-shadow: var(--shadow);
+    }
+    #toast.show { opacity: 1; }
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      padding-top: 8px;
+    }
+    footer a { color: var(--teal); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <div class="wrap">
+    <div class="topbar">
+      <div class="badge"><span id="modeDot" class="dot"></span><span id="modeText">Syncing celebration state…</span></div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button id="themeToggle" class="btn-sm" type="button">☀️ Light / Dark</button>
+        <a class="btn-link btn-sm" href="https://github.com/ABHIRAJARNAV-tech/sampti-mam-birthday-2026" target="_blank" rel="noopener">GitHub Repo ↗</a>
+      </div>
+    </div>
+
+    <section class="card hero">
+      <div>
+        <div class="badge" style="margin-bottom:4px;">📅 December 31, 2026 • New Year's Eve Birthday</div>
+        <h1>Happy Birthday, Sampti Ma'am!</h1>
+        <p class="lead">A live, automated tribute powered by GitHub Actions — featuring a Midnight IST release bot, live Issue-to-Wall publishing, a Biology-themed quiz, and a secret ECG Easter egg.</p>
+        <div class="ecg-row">
+          <button id="heartEggBtn" type="button" class="btn-sm" title="Click for a hidden birthday note!">
+            <span>❤️</span>
+            <svg width="96" height="20" viewBox="0 0 96 20" fill="none" aria-hidden="true">
+              <path class="ecg-path" d="M2 11H24L30 3L37 18L44 7L50 11H70L76 5L82 15L88 11H94" stroke="var(--teal)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Tap Heart Egg</span>
+          </button>
+          <span id="cdSubLabel" style="font-size:12px; color:var(--muted); font-family:ui-monospace, monospace;">Counting down to 00:00 IST</span>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <button id="confettiBtn" type="button" class="btn-primary">🎊 Pop Confetti</button>
+        <button id="openCardBtn" type="button">💌 Flip Wish Card</button>
+        <a class="btn-link" href="https://github.com/ABHIRAJARNAV-tech/sampti-mam-birthday-2026/issues/new?template=birthday-wish.yml" target="_blank" rel="noopener">✍️ Sign via Issue</a>
+      </div>
+
+      <div class="countdown-grid" style="grid-column: 1 / -1;">
+        <div class="cd-box"><div id="cdDays" class="cd-num">00</div><div class="cd-lbl">Days</div></div>
+        <div class="cd-box"><div id="cdHours" class="cd-num">00</div><div class="cd-lbl">Hours</div></div>
+        <div class="cd-box"><div id="cdMins" class="cd-num">00</div><div class="cd-lbl">Minutes</div></div>
+        <div class="cd-box"><div id="cdSecs" class="cd-num">00</div><div class="cd-lbl">Seconds</div></div>
+      </div>
+    </section>
+
+    <nav class="tabs" role="tablist" aria-label="Tribute sections">
+      <button type="button" role="tab" aria-selected="true" data-tab="wall" class="tab-btn">💌 Signature Wall (<span id="wallCount">0</span>)</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="quiz" class="tab-btn">🧠 Thank You Quiz</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="automation" class="tab-btn">🤖 Live Automation</button>
+    </nav>
+
+    <!-- SIGNATURE WALL -->
+    <section id="panel-wall" class="card panel" role="tabpanel">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap; margin-bottom:16px;">
+        <div>
+          <h2 style="margin:0 0 4px; font-size:20px;">Digital Signature Wall</h2>
+          <p style="margin:0; font-size:13px; color:var(--muted);">Loaded live from <code>data/wishes.json</code>. Anyone can add their wish automatically by opening a GitHub Issue!</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button id="copyShareBtn" type="button" class="btn-sm">📋 Copy WhatsApp Wish</button>
+          <a class="btn-link btn-sm" href="./assets/birthday-poster.svg" target="_blank" rel="noopener">🖼️ Poster SVG</a>
+          <a class="btn-link btn-sm btn-primary" href="https://github.com/ABHIRAJARNAV-tech/sampti-mam-birthday-2026/issues/new?template=birthday-wish.yml" target="_blank" rel="noopener">+ Add Your Wish</a>
+        </div>
+      </div>
+      <div id="wishGrid" class="grid-3"></div>
+    </section>
+
+    <!-- THANK YOU QUIZ -->
+    <section id="panel-quiz" class="card panel hidden" role="tabpanel">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+        <div>
+          <h2 style="margin:0 0 4px; font-size:20px;">The Sampti Ma'am Appreciation Quiz</h2>
+          <p style="margin:0; font-size:13px; color:var(--muted);">5 quick Biology &amp; New Year's Eve birthday questions — every student wins!</p>
+        </div>
+        <div id="quizBadge" class="badge">Q 1 / 5 • Score 0</div>
+      </div>
+      <div class="quiz-progress"><div id="quizBar" class="quiz-bar" style="width:20%;"></div></div>
+      <div id="quizBody"></div>
+    </section>
+
+    <!-- AUTOMATION INFO -->
+    <section id="panel-automation" class="card panel hidden" role="tabpanel">
+      <h2 style="margin:0 0 6px; font-size:20px;">Behind the Scenes: GitHub Actions Automation</h2>
+      <p style="margin:0 0 16px; font-size:13px; color:var(--muted);">Everything in this repository runs autonomously with zero servers and zero API keys.</p>
+      <div class="auto-list">
+        <div class="auto-item">
+          <h3>🕛 Midnight IST Birthday Release Bot</h3>
+          <p>Scheduled at <code>30 18 30 12 *</code> UTC (exact <strong>00:00 IST on Dec 31, 2026</strong>). Switches the site into <code>birthday_live</code> mode, updates the animated SVG card, and publishes GitHub Release <code>v2026.12.31-birthday</code>!</p>
+        </div>
+        <div class="auto-item">
+          <h3>✍️ Issue-to-Signature-Wall Pipeline</h3>
+          <p>Submitting the <em>Sign the Birthday Wall</em> Issue Form triggers a workflow that sanitizes inputs, appends the wish to <code>data/wishes.json</code>, updates the README table &amp; SVG poster, replies with a thank-you note, and closes the issue.</p>
+        </div>
+        <div class="auto-item">
+          <h3>🎨 Live Animated SVG Card Sync</h3>
+          <p><code>scripts/generate-card.mjs</code> regenerates <code>assets/live-status-card.svg</code> (ECG pulse + twinkling stars + live countdown) and <code>assets/birthday-poster.svg</code> automatically on schedule and on every new wish.</p>
+        </div>
+        <div class="auto-item">
+          <h3>🚀 Continuous Validation &amp; Pages Deploy</h3>
+          <p>Every push runs <code>scripts/validate.mjs</code> (schema, XSS, and SVG checks) before publishing the interactive site and fresh JSON/SVG assets directly to GitHub Pages.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Made with gratitude for Sampti Ma'am • Powered by <a href="https://github.com/ABHIRAJARNAV-tech/sampti-mam-birthday-2026" target="_blank" rel="noopener">GitHub Actions &amp; Pages</a>
+    </footer>
+  </div>
+
+  <!-- Flip Card Modal -->
+  <div id="cardModal" class="modal-bg" role="dialog" aria-modal="true" aria-label="Birthday Wish Card">
+    <div style="width:100%; max-width:440px; display:flex; flex-direction:column; gap:10px;">
+      <div style="display:flex; justify-content:flex-end;">
+        <button id="closeCardBtn" type="button" class="btn-sm">Close ✕</button>
+      </div>
+      <div id="flipStage" class="flip-stage" role="button" tabindex="0">
+        <div id="flipInner" class="flip-inner">
+          <div class="flip-face">
+            <div style="font-size:52px;">🎁</div>
+            <h3 style="margin:0; font-size:22px;">For Sampti Ma'am</h3>
+            <p style="margin:0; color:var(--muted); font-size:14px;">December 31, 2026 • Tap to open your card</p>
+            <span class="badge" style="color:var(--primary); border-color:var(--primary);">Tap card to flip ✨</span>
+          </div>
+          <div class="flip-face flip-back">
+            <div style="font-size:12px; font-weight:700; letter-spacing:1.5px; color:var(--primary); text-transform:uppercase;">Happy Birthday &amp; Happy New Year!</div>
+            <p style="margin:0; font-size:15px; line-height:1.6;">Wishing you a year overflowing with good health, laughter, and proud student moments. Thank you for turning tough concepts into classes we genuinely look forward to!</p>
+            <div style="font-size:12px; color:var(--muted);">Tap again to flip back ❤️</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const FALLBACK_WISHES = [
+      {
+        id: 'fallback-1',
+        name: 'Abhiraj',
+        tag: 'Creator • NEET 2028',
+        emoji: '🎂',
+        message: "Happy Birthday, Sampti Ma'am! Thank you for inspiring us and making tough concepts feel genuinely enjoyable.",
+        sample: false
+      }
+    ];
+    const BIRTHDAY_MS = new Date('2026-12-31T00:00:00+05:30').getTime();
+    let celebratedOnce = false;
+
+    const toastEl = document.getElementById('toast');
+    let toastTimer = null;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
+    }
+
+    // Theme toggle
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      const html = document.documentElement;
+      const next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      html.setAttribute('data-theme', next);
+    });
+
+    // Confetti & Fireworks Canvas
+    const canvas = document.getElementById('confettiCanvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let rafId = null;
+
+    function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+    window.addEventListener('resize', resize);
+    resize();
+
+    function burst(count = 90, xRatio = 0.5, yRatio = 0.34) {
+      const colors = ['#fb7185', '#fde047', '#34d399', '#38bdf8', '#a78bfa', '#fb923c'];
+      const cx = canvas.width * xRatio;
+      const cy = canvas.height * yRatio;
+      for (let i = 0; i < count; i++) {
+        const a = Math.random() * Math.PI * 2;
+        const sp = 3 + Math.random() * 8.5;
+        particles.push({
+          x: cx + (Math.random() - 0.5) * 90,
+          y: cy + (Math.random() - 0.5) * 30,
+          vx: Math.cos(a) * sp,
+          vy: Math.sin(a) * sp - 3.8,
+          s: 5 + Math.random() * 6,
+          r: Math.random() * Math.PI,
+          vr: (Math.random() - 0.5) * 0.28,
+          life: 1,
+          c: colors[i % colors.length]
+        });
+      }
+      if (!rafId) animate();
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles = particles.filter(p => p.life > 0.02 && p.y < canvas.height + 30);
+      for (const p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.21;
+        p.vx *= 0.99;
+        p.r += p.vr;
+        p.life -= 0.008;
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.r);
+        ctx.fillStyle = p.c;
+        ctx.fillRect(-p.s / 2, -p.s / 3, p.s, p.s * 0.65);
+        ctx.restore();
+      }
+      if (particles.length) rafId = requestAnimationFrame(animate);
+      else { rafId = null; ctx.clearRect(0, 0, canvas.width, canvas.height); }
+    }
+
+    document.getElementById('confettiBtn').addEventListener('click', () => {
+      burst(100, 0.5, 0.35);
+      showToast("Happy Birthday, Sampti Ma'am! 🎉");
+    });
+    document.getElementById('heartEggBtn').addEventListener('click', () => {
+      burst(75, 0.35, 0.45);
+      showToast("❤️ Secret ECG Note: 72 bpm → 140 bpm of gratitude! Happy Birthday Ma'am!");
+    });
+
+    // Countdown
+    function tickCountdown() {
+      const diff = BIRTHDAY_MS - Date.now();
+      const pad = n => String(Math.max(0, n)).padStart(2, '0');
+      if (diff <= 0) {
+        document.getElementById('cdDays').textContent = '00';
+        document.getElementById('cdHours').textContent = '00';
+        document.getElementById('cdMins').textContent = '00';
+        document.getElementById('cdSecs').textContent = '00';
+        document.getElementById('cdSubLabel').textContent = "🎂 It's Birthday Time (Dec 31 IST)!";
+        document.getElementById('modeDot').classList.add('live');
+        document.getElementById('modeText').textContent = 'LIVE CELEBRATION MODE';
+        if (!celebratedOnce) {
+          celebratedOnce = true;
+          burst(90, 0.25, 0.35);
+          setTimeout(() => burst(90, 0.75, 0.35), 420);
+        }
+        return;
+      }
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      document.getElementById('cdDays').textContent = pad(d);
+      document.getElementById('cdHours').textContent = pad(h);
+      document.getElementById('cdMins').textContent = pad(m);
+      document.getElementById('cdSecs').textContent = pad(s);
+    }
+    tickCountdown();
+    setInterval(tickCountdown, 1000);
+
+    // Tabs
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const panels = document.querySelectorAll('.panel');
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const t = btn.dataset.tab;
+        tabBtns.forEach(b => b.setAttribute('aria-selected', String(b === btn)));
+        panels.forEach(p => p.classList.toggle('hidden', p.id !== `panel-${t}`));
+      });
+    });
+
+    // Flip Card Modal
+    const modal = document.getElementById('cardModal');
+    const flipInner = document.getElementById('flipInner');
+    const openModal = () => { modal.classList.add('open'); flipInner.classList.remove('flipped'); };
+    const closeModal = () => modal.classList.remove('open');
+    const flipCard = () => {
+      const f = flipInner.classList.toggle('flipped');
+      if (f) burst(65, 0.5, 0.45);
+    };
+    document.getElementById('openCardBtn').addEventListener('click', openModal);
+    document.getElementById('closeCardBtn').addEventListener('click', closeModal);
+    modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+    document.getElementById('flipStage').addEventListener('click', flipCard);
+    document.getElementById('flipStage').addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flipCard(); }
+    });
+
+    // Load live wishes & state
+    let loadedWishes = FALLBACK_WISHES;
+    async function loadData() {
+      try {
+        const [wRes, sRes] = await Promise.all([
+          fetch('./data/wishes.json', { cache: 'no-store' }),
+          fetch('./data/celebration-state.json', { cache: 'no-store' })
+        ]);
+        if (wRes.ok) loadedWishes = await wRes.json();
+        if (sRes.ok) {
+          const state = await sRes.json();
+          const live = state.mode === 'birthday_live' || Date.now() >= BIRTHDAY_MS;
+          document.getElementById('modeDot').classList.toggle('live', live);
+          document.getElementById('modeText').textContent = live
+            ? `LIVE CELEBRATION${state.releaseTag ? ' • ' + state.releaseTag : ''}`
+            : 'Countdown active • Auto-release Dec 31 00:00 IST';
+          if (live && !celebratedOnce) {
+            celebratedOnce = true;
+            setTimeout(() => burst(90, 0.5, 0.35), 350);
+          }
+        }
+      } catch {
+        document.getElementById('modeText').textContent = 'Offline preview mode';
+      }
+      renderWall(loadedWishes);
+    }
+
+    function renderWall(list) {
+      document.getElementById('wallCount').textContent = String(list.length);
+      const grid = document.getElementById('wishGrid');
+      grid.innerHTML = '';
+      list.forEach(w => {
+        const card = document.createElement('article');
+        card.className = 'wish-card';
+
+        const head = document.createElement('div');
+        head.className = 'wish-head';
+        const emo = document.createElement('span');
+        emo.className = 'wish-emoji';
+        emo.textContent = w.emoji || '🎉';
+        head.appendChild(emo);
+        if (w.sample) {
+          const pill = document.createElement('span');
+          pill.className = 'pill';
+          pill.textContent = 'Sample';
+          head.appendChild(pill);
+        } else if (w.issueNumber) {
+          const pill = document.createElement('a');
+          pill.className = 'pill';
+          pill.style.textDecoration = 'none';
+          pill.href = `https://github.com/ABHIRAJARNAV-tech/sampti-mam-birthday-2026/issues/${w.issueNumber}`;
+          pill.target = '_blank';
+          pill.rel = 'noopener';
+          pill.textContent = `#${w.issueNumber}`;
+          head.appendChild(pill);
+        }
+
+        const msg = document.createElement('p');
+        msg.className = 'wish-msg';
+        msg.textContent = w.message;
+
+        const foot = document.createElement('div');
+        foot.className = 'wish-foot';
+        const who = document.createElement('div');
+        const name = document.createElement('strong');
+        name.textContent = w.name;
+        who.appendChild(name);
+        if (w.tag) {
+          const tag = document.createElement('div');
+          tag.style.color = 'var(--muted)';
+          tag.textContent = w.tag;
+          who.appendChild(tag);
+        }
+        foot.appendChild(who);
+
+        card.append(head, msg, foot);
+        grid.appendChild(card);
+      });
+    }
+
+    document.getElementById('copyShareBtn').addEventListener('click', async () => {
+      const text = [
+        "Happy Birthday, Sampti Ma'am! (Dec 31)",
+        "Wishing you good health, endless smiles, and a brilliant 2027!",
+        "Check out the interactive birthday wall & quiz:",
+        window.location.href
+      ].join('\n');
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast('Copied WhatsApp-ready birthday message!');
+      } catch {
+        showToast('Could not access clipboard — copy the URL manually.');
+      }
+    });
+
+    // Quiz
+    const quiz = [
+      {
+        q: "If mitochondria is the powerhouse of the cell, what is the powerhouse of exam motivation?",
+        opts: ["Panic-reading notes at 2 AM", "Sampti Ma'am's encouragement & clarity", "Three cups of cold coffee", "Refreshing the syllabus PDF"],
+        correct: 1,
+        note: "100% ATP yield — zero energy wasted! ⚡"
+      },
+      {
+        q: "Why is a December 31 birthday extra iconic?",
+        opts: ["The whole world counts down with fireworks", "Double excuse for cake", "Start every new year one level wiser", "All of the above!"],
+        correct: 3,
+        note: "Midnight fireworks? Definitely thrown for Ma'am! 🎆"
+      },
+      {
+        q: "What happens on the ECG when a tricky topic finally clicks in class?",
+        opts: ["Flatline", "A happy peak of relief & confidence", "Silence", "Instant nap"],
+        correct: 1,
+        note: "Healthy rhythm restored! ❤️"
+      },
+      {
+        q: "What's the best birthday gift students can give a teacher?",
+        opts: ["Consistent revision", "Actually revising NCERT diagrams", "A heartfelt 'Thank you, Ma'am!'", "Every single one of these!"],
+        correct: 3,
+        note: "The golden combo every teacher loves most. 🌟"
+      },
+      {
+        q: "Final check: How awesome is Sampti Ma'am?",
+        opts: ["10 / 10", "100 / 10", "∞ / 10", "720 / 720!"],
+        correct: -1,
+        note: "Every answer is right — full marks! 🏆"
+      }
+    ];
+    let qIdx = 0, qScore = 0, qLocked = false;
+
+    function renderQuiz() {
+      const badge = document.getElementById('quizBadge');
+      const bar = document.getElementById('quizBar');
+      const body = document.getElementById('quizBody');
+      body.innerHTML = '';
+
+      if (qIdx >= quiz.length) {
+        badge.textContent = `Done • ${qScore} / ${quiz.length}`;
+        bar.style.width = '100%';
+        const box = document.createElement('div');
+        box.style.cssText = 'text-align:center; padding:16px 0; display:flex; flex-direction:column; align-items:center; gap:12px;';
+        const emo = document.createElement('div'); emo.style.fontSize = '52px'; emo.textContent = '🏆';
+        const h = document.createElement('h3'); h.style.margin = '0'; h.textContent = `You scored ${qScore} / ${quiz.length}!`;
+        const p = document.createElement('p'); p.style.cssText = 'margin:0; color:var(--muted); max-width:420px;';
+        p.textContent = "Certified #1 Sampti Ma'am Appreciation Club Member!";
+        const row = document.createElement('div'); row.style.cssText = 'display:flex; gap:10px; flex-wrap:wrap; justify-content:center;';
+        const replay = document.createElement('button'); replay.type = 'button'; replay.textContent = 'Replay Quiz';
+        replay.addEventListener('click', () => { qIdx = 0; qScore = 0; qLocked = false; renderQuiz(); });
+        const cel = document.createElement('button'); cel.type = 'button'; cel.className = 'btn-primary'; cel.textContent = 'Celebrate 🎊';
+        cel.addEventListener('click', () => burst(110, 0.5, 0.35));
+        row.append(replay, cel);
+        box.append(emo, h, p, row);
+        body.appendChild(box);
+        return;
+      }
+
+      const item = quiz[qIdx];
+      badge.textContent = `Q ${qIdx + 1} / ${quiz.length} • Score ${qScore}`;
+      bar.style.width = `${Math.round(((qIdx + 1) / quiz.length) * 100)}%`;
+
+      const q = document.createElement('p');
+      q.style.cssText = 'margin:0 0 14px; font-size:16px; font-weight:600;';
+      q.textContent = item.q;
+      const grid = document.createElement('div');
+      grid.className = 'grid-2';
+      const fb = document.createElement('div');
+      fb.className = 'feedback';
+      fb.style.display = 'none';
+
+      item.opts.forEach((opt, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'opt-btn';
+        b.textContent = opt;
+        b.addEventListener('click', () => {
+          if (qLocked) return;
+          qLocked = true;
+          const ok = item.correct === -1 || i === item.correct;
+          if (ok) { qScore++; b.classList.add('right'); }
+          else {
+            b.classList.add('wrong');
+            if (grid.children[item.correct]) grid.children[item.correct].classList.add('right');
+          }
+          badge.textContent = `Q ${qIdx + 1} / ${quiz.length} • Score ${qScore}`;
+          fb.innerHTML = '';
+          const span = document.createElement('span');
+          span.textContent = (ok ? 'Nice! ' : 'Close! ') + item.note;
+          const nxt = document.createElement('button');
+          nxt.type = 'button';
+          nxt.className = 'btn-primary btn-sm';
+          nxt.textContent = qIdx === quiz.length - 1 ? 'See Result →' : 'Next →';
+          nxt.addEventListener('click', () => {
+            qIdx++; qLocked = false;
+            if (qIdx >= quiz.length) burst(100, 0.5, 0.35);
+            renderQuiz();
+          });
+          fb.append(span, nxt);
+          fb.style.display = 'flex';
+        });
+        grid.appendChild(b);
+      });
+
+      body.append(q, grid, fb);
+    }
+
+    renderQuiz();
+    loadData();
+  </script>
+</body>
+</html>

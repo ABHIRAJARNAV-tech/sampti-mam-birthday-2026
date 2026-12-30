@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="660" viewBox="0 0 800 660" role="img" aria-label="Printable Birthday Poster for Sampti Ma'am">
+  <defs>
+    <linearGradient id="pbg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="55%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#31103f"/>
+    </linearGradient>
+    <linearGradient id="pgold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fda4af"/>
+      <stop offset="50%" stop-color="#fde047"/>
+      <stop offset="100%" stop-color="#6ee7b7"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  </style>
+  <rect width="800" height="660" rx="28" fill="url(#pbg)"/>
+  <rect x="20" y="20" width="760" height="620" rx="22" fill="none" stroke="rgba(253,224,71,0.35)" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="400" y="88" text-anchor="middle" font-size="14" letter-spacing="4" fill="#fde047" class="mono">DECEMBER 31, 2026 • SPECIAL EDITION</text>
+  <text x="400" y="150" text-anchor="middle" font-size="44" font-weight="800" fill="url(#pgold)" class="sans">Happy Birthday</text>
+  <text x="400" y="198" text-anchor="middle" font-size="34" font-weight="700" fill="#f8fafc" class="sans">Sampti Ma'am! 🎂</text>
+  <path d="M210 226 H350 L365 210 L380 242 L396 218 L410 226 H590" fill="none" stroke="#6ee7b7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="56" y="262" width="688" height="96" rx="16" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.14)"/>
+  <text x="82" y="296" font-size="16" font-weight="700" fill="#f8fafc" class="sans">🎂  Abhiraj  •  Creator • NEET 2028</text>
+  <text x="82" y="322" font-size="13.5" fill="#cbd5e1" class="sans">Happy Birthday, Sampti Ma&#39;am! Thank you for inspiring us and</text>
+  <text x="82" y="342" font-size="13.5" fill="#cbd5e1" class="sans">making…</text>
+
+  <rect x="56" y="378" width="688" height="96" rx="16" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.14)"/>
+  <text x="82" y="412" font-size="16" font-weight="700" fill="#f8fafc" class="sans">🩺  Sample Student A  •  Sample • NEET Batch</text>
+  <text x="82" y="438" font-size="13.5" fill="#cbd5e1" class="sans">May your year ahead be filled with good health, laughter, and</text>
+  <text x="82" y="458" font-size="13.5" fill="#cbd5e1" class="sans">proud…</text>
+
+  <rect x="56" y="494" width="688" height="96" rx="16" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.14)"/>
+  <text x="82" y="528" font-size="16" font-weight="700" fill="#f8fafc" class="sans">✨  Sample Student B  •  Sample • Class 11</text>
+  <text x="82" y="554" font-size="13.5" fill="#cbd5e1" class="sans">Dec 31 birthdays are truly iconic — the whole world literally</text>
+  <text x="82" y="574" font-size="13.5" fill="#cbd5e1" class="sans">counts…</text>
+  <text x="400" y="618" text-anchor="middle" font-size="13" fill="#cbd5e1" class="mono">3 heartfelt wishes collected • Wishing you a brilliant 2027!</text>
+</svg>

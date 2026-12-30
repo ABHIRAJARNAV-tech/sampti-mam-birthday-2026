@@ -1,0 +1,32 @@
+[
+  {
+    "id": "wish-seed-1",
+    "name": "Abhiraj",
+    "tag": "Creator • NEET 2028",
+    "emoji": "🎂",
+    "message": "Happy Birthday, Sampti Ma'am! Thank you for inspiring us and making tough concepts feel genuinely enjoyable. Wishing you the happiest birthday and a brilliant 2027!",
+    "createdAt": "2026-12-30T16:30:00Z",
+    "sample": false,
+    "issueNumber": null
+  },
+  {
+    "id": "wish-seed-2",
+    "name": "Sample Student A",
+    "tag": "Sample • NEET Batch",
+    "emoji": "🩺",
+    "message": "May your year ahead be filled with good health, laughter, and proud student moments. Sign the wall via GitHub Issues to replace or add real wishes!",
+    "createdAt": "2026-12-30T16:31:00Z",
+    "sample": true,
+    "issueNumber": null
+  },
+  {
+    "id": "wish-seed-3",
+    "name": "Sample Student B",
+    "tag": "Sample • Class 11",
+    "emoji": "✨",
+    "message": "Dec 31 birthdays are truly iconic — the whole world literally counts down with fireworks! Wishing you endless happiness, Ma'am.",
+    "createdAt": "2026-12-30T16:32:00Z",
+    "sample": true,
+    "issueNumber": null
+  }
+]
