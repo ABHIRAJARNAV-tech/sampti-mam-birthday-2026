@@ -6,8 +6,8 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for celebrating **Sampti Ma'am's Birthday (Dec 31, 2026)**!
-        Once you submit this form, our GitHub Actions bot will automatically sanitize your note, add it to the **Signature Wall** on the live site & `README.md`, regenerate the birthday poster, reply to say thanks, and close this issue.
+        Thanks for celebrating **Samapti Sinha Mahapatra Ma'am's Birthday (Zoology • PW, Dec 31, 2026)**!
+        Once you submit this form, our GitHub Actions bot will automatically sanitize your note, add it to the **Signature Wall** on the live site & `README.md`, regenerate the DNA/ECG birthday cards, reply to say thanks, and close this issue.
 
   - type: input
     id: name
@@ -23,7 +23,7 @@ body:
     attributes:
       label: Batch / Role (optional)
       description: Optional short label shown under your name. (Max 45 characters)
-      placeholder: e.g. NEET 2028 / Class 11 / Student
+      placeholder: e.g. Arjuna NEET / Lakshya NEET / Yakeen NEET
     validations:
       required: false
 

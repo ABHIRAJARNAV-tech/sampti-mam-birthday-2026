@@ -10,7 +10,10 @@ const realWishes = wishes.filter(w => !w.sample);
 const listToShow = realWishes.length ? realWishes : wishes;
 
 const lines = [
-  "# 🎂 Happy Birthday, Sampti Ma'am! (December 31, 2026)",
+  '# 🎂 Happy Birthday, Samapti Sinha Mahapatra Ma\'am! (Dec 31, 2026)',
+  '',
+  '**Zoology Educator • Physics Wallah (PW)**  ',
+  '*"Strong basics + clear understanding = real confidence in studies."*',
   '',
   'Published automatically at **00:00 IST (18:30 UTC Dec 30)** by GitHub Actions 🎉',
   '',
@@ -21,7 +24,7 @@ const lines = [
   ...listToShow.map(w => `> ${w.emoji} "${w.message}"  \n> — **${w.name}**${w.tag ? ` (${w.tag})` : ''}\n`),
   '---',
   '',
-  'Want to add your own wish? Open a **Sign the Birthday Wall** issue in this repository and the bot will publish it automatically!'
+  'Want to add your own wish? Open a **Sign the Birthday Wall** issue in this repository and the bot publishes it automatically!'
 ];
 
 fs.mkdirSync(path.dirname(outPath), { recursive: true });

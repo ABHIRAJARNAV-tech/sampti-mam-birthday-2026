@@ -35,7 +35,7 @@ if (fs.existsSync(statePath)) {
 }
 
 // 3. Validate SVG assets
-for (const svgFile of ['assets/live-status-card.svg', 'assets/birthday-poster.svg']) {
+for (const svgFile of ['assets/live-status-card.svg', 'assets/birthday-poster.svg', 'assets/zoology-emblem.svg']) {
   const p = path.join(ROOT, svgFile);
   check(fs.existsSync(p), `Missing ${svgFile}`);
   if (fs.existsSync(p)) {

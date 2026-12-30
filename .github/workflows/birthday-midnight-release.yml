@@ -65,7 +65,7 @@ jobs:
           else
             gh release create v2026.12.31-birthday \
               --repo "$REPO" \
-              --title "🎂 Happy Birthday, Sampti Ma'am! (Dec 31, 2026)" \
+              --title "🎂 Happy Birthday, Samapti Sinha Mahapatra Ma'am! (Dec 31, 2026)" \
               --notes-file release-notes.md \
               assets/birthday-poster.svg \
               assets/live-status-card.svg

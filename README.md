@@ -1,32 +1,50 @@
 <div align="center">
 
-![Sampti Ma'am Birthday Tribute Live Card](./assets/live-status-card.svg)
+![Samapti Sinha Mahapatra Birthday Tribute Live Card](./assets/live-status-card.svg)
 
 <!-- STATUS_BADGE_START -->
-> **⏳ Countdown to Midnight IST (Dec 31):** `1h 55m` remaining · Wishes signed: **3**
+> **⏳ Countdown to Midnight IST (Dec 31):** `1h 45m` remaining · **Samapti Sinha Mahapatra** (ZOOLOGY • PHYSICS WALLAH (PW)) · Wishes: **3**
 <!-- STATUS_BADGE_END -->
 
-**[Sign the Birthday Wall](https://github.com/ABHIRAJARNAV-tech/sampti-mam-birthday-2026/issues/new?template=birthday-wish.yml)** · **[Open Live Tribute Site](https://abhirajarnav-tech.github.io/sampti-mam-birthday-2026/)** · **[View Poster SVG](./assets/birthday-poster.svg)**
+**[Open Live Tribute Site](https://abhirajarnav-tech.github.io/sampti-mam-birthday-2026/)** · **[Sign the Birthday Wall](https://github.com/ABHIRAJARNAV-tech/sampti-mam-birthday-2026/issues/new?template=birthday-wish.yml)** · **[PW Store](https://store.pw.live/pages/samapti-sinha-mam)** · **[YouTube](https://www.youtube.com/@samaptisinhamahapatra123)**
 
 </div>
 
 ---
 
-## Automated Features in This Repo
+## Features (v2.0 — Zoology • PW Edition)
 
-This repository isn't just a static birthday card — it runs **4 zero-server GitHub Actions automations**:
+Honoring **Samapti Sinha Mahapatra** (**Zoology Educator, Physics Wallah / PW**) on **December 31, 2026**:
+
+- **Interactive Birthday Cake** — 5 flickering candles you can tap individually or blow out all at once, triggering smoke puffs, a built-in Web Audio API "Happy Birthday" chime, and dual fireworks!
+- **1080×1350 PNG Poster Studio** — generate and download an Instagram/WhatsApp-ready birthday poster right in your browser (3 themes, custom wish, optional photo).
+- **Easy Photo Support (No Login/Scraping)** — tap the **📷** icon on the live site to pick any photo locally from your phone/PC, **OR** drop `assets/maam-photo.jpg` (`.png` / `.webp`) into this repo and GitHub Actions deploys it automatically!
+- **Zoology "Thank You" Flashcards** — 6 interactive flip-cards linking NCERT Zoology units to teacher gratitude.
+- **2-Way Signature Wall** — post instantly on-screen (no login) *or* click **Post Forever (GitHub)** to open a pre-filled Issue Form that our bot automatically publishes!
+- **5-Question Quiz & Secret ECG Easter Egg** — plus a **Preview Dec 31** toggle (`?celebrate=true`).
+
+---
+
+## GitHub Actions Automations (Zero Servers)
 
 1. **Midnight IST Birthday Release Bot** (`.github/workflows/birthday-midnight-release.yml`)
-   - Fires automatically at **`30 18 30 12 *` UTC** (= **00:00 IST on December 31, 2026**).
-   - Flips the tribute site & live SVG card into **`birthday_live`** mode.
-   - Compiles all wishes into formatted release notes and publishes GitHub Release **`v2026.12.31-birthday`**.
+   - Runs at `30 18 30 12 *` UTC (**00:00 IST on Dec 31, 2026**).
+   - Switches `data/celebration-state.json` to `birthday_live`, updates the live DNA/ECG SVG card, and publishes GitHub Release `v2026.12.31-birthday` with posters attached.
 2. **Issue-to-Signature-Wall Bot** (`.github/workflows/sign-wall.yml`)
-   - Students & friends simply click **[Sign the Birthday Wall](https://github.com/ABHIRAJARNAV-tech/sampti-mam-birthday-2026/issues/new?template=birthday-wish.yml)** and submit the form.
-   - A safe Node parser sanitizes the input, appends the wish to [`data/wishes.json`](./data/wishes.json), updates the animated SVG card, poster SVG, and this README table, posts a thank-you reply, and closes the issue automatically.
-3. **Live Animated SVG Countdown Sync** (`.github/workflows/countdown-sync.yml`)
-   - Regenerates [`assets/live-status-card.svg`](./assets/live-status-card.svg) (ECG heartbeat line + twinkling stars + live IST countdown + latest wish snippet) and [`assets/birthday-poster.svg`](./assets/birthday-poster.svg) on schedule and whenever wishes change.
+   - Sanitizes new **Birthday Wish** issues, updates `data/wishes.json`, SVGs, and this README table, posts a thank-you reply, and closes the issue.
+3. **Live Animated SVG Card Sync** (`.github/workflows/countdown-sync.yml`)
+   - Regenerates `assets/live-status-card.svg` and `assets/birthday-poster.svg` every 30 minutes on Dec 30–31 and on wish updates.
 4. **Validation & GitHub Pages Deploy** (`.github/workflows/deploy-pages.yml`)
-   - Runs automated checks (`node scripts/validate.mjs`) for JSON schema, XSS safety, and SVG integrity, then deploys the interactive tribute app (`site/index.html`) to GitHub Pages.
+   - Runs `scripts/validate.mjs` and deploys the app + live JSON/SVG assets + optional `assets/maam-photo.*` to GitHub Pages.
+
+---
+
+## Adding Ma'am's Photo Permanently (Optional)
+
+Instagram blocks automated photo downloads without login. To display her photo permanently for everyone:
+1. Save a photo you have permission to use as **`assets/maam-photo.jpg`** (or `.png` / `.webp`).
+2. Upload it to this repository's `assets/` folder on GitHub (via **Add file → Upload files**).
+3. GitHub Actions automatically detects it, sets `"hasPhoto": true`, and deploys it to the hero portrait, flip card, and PNG Poster Studio!
 
 ---
 
@@ -35,50 +53,7 @@ This repository isn't just a static birthday card — it runs **4 zero-server Gi
 <!-- WISHES_START -->
 | Sticker | Name | Batch / Role | Message |
 | :---: | :--- | :--- | :--- |
-| 🎂 | **Abhiraj** | Creator • NEET 2028 | Happy Birthday, Sampti Ma'am! Thank you for inspiring us and making tough concepts feel genuinely enjoyable. Wishing you the happiest birthday and a brilliant 2027! |
-| 🩺 | **Sample Student A** *(sample)* | Sample • NEET Batch | May your year ahead be filled with good health, laughter, and proud student moments. Sign the wall via GitHub Issues to replace or add real wishes! |
-| ✨ | **Sample Student B** *(sample)* | Sample • Class 11 | Dec 31 birthdays are truly iconic — the whole world literally counts down with fireworks! Wishing you endless happiness, Ma'am. |
+| 🎂 | **Abhiraj** | Creator • NEET 2028 | Happy Birthday, Samapti Sinha Mahapatra Ma'am! Thank you for making Zoology simple, logical, and genuinely fun to learn. Wishing you good health and a brilliant 2027! |
+| 🩺 | **Sample Student A** *(sample)* | Sample • Arjuna NEET | Strong basics + clear understanding = real confidence in Zoology! Thank you for always motivating us, Ma'am. Tap '+ Write a Wish' to add your real note! |
+| ✨ | **Sample Student B** *(sample)* | Sample • Yakeen NEET | A Dec 31 birthday means the whole world counts down with fireworks! Wishing endless smiles and proud moments to our favorite PW Zoology teacher! |
 <!-- WISHES_END -->
-
-> Want to replace the sample entries? Edit [`data/wishes.json`](./data/wishes.json) or open a new **Birthday Wish** issue!
-
----
-
-## Local Commands
-
-```bash
-# Regenerate live SVG cards, celebration-state.json, and README markers
-node scripts/generate-card.mjs
-
-# Preview celebration mode locally
-FORCE_CELEBRATE=true node scripts/generate-card.mjs
-
-# Build birthday release notes markdown
-node scripts/build-release-notes.mjs
-
-# Run validation checks
-node scripts/validate.mjs
-```
-
----
-
-## Repository Layout
-
-```text
-├── .github/
-│   ├── ISSUE_TEMPLATE/birthday-wish.yml   # Structured form for classmates
-│   └── workflows/                         # 4 automated GitHub Actions workflows
-├── assets/
-│   ├── live-status-card.svg               # Auto-updated animated README card
-│   └── birthday-poster.svg                # Shareable poster SVG
-├── data/
-│   ├── wishes.json                        # Source of truth for wishes
-│   └── celebration-state.json             # Countdown / birthday_live metadata
-├── scripts/
-│   ├── generate-card.mjs                  # SVG + README + state updater
-│   ├── process-issue.mjs                  # Safe Issue-form sanitizer
-│   ├── build-release-notes.mjs            # Release markdown compiler
-│   └── validate.mjs                       # Automated CI checks
-└── site/
-    └── index.html                         # Interactive tribute web app (Pages)
-```

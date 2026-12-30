@@ -41,6 +41,8 @@ jobs:
           cp data/celebration-state.json _site/data/celebration-state.json
           cp assets/live-status-card.svg _site/assets/live-status-card.svg
           cp assets/birthday-poster.svg _site/assets/birthday-poster.svg
+          cp assets/zoology-emblem.svg _site/assets/zoology-emblem.svg
+          cp assets/maam-photo.* _site/assets/ 2>/dev/null || true
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

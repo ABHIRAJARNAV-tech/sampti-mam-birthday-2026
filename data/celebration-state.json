@@ -1,9 +1,15 @@
 {
-  "honoree": "Sampti Ma'am",
+  "honoree": "Samapti Sinha Mahapatra",
+  "shortName": "Samapti Ma'am",
+  "subject": "Zoology",
+  "platform": "Physics Wallah (PW)",
+  "tagline": "Strong basics + clear understanding = real confidence in studies.",
   "birthdayIso": "2026-12-31T00:00:00+05:30",
   "birthdayLabel": "December 31, 2026 (IST)",
   "mode": "countdown",
   "wishCount": 3,
+  "hasPhoto": false,
+  "photoFile": null,
   "releaseTag": null,
-  "lastUpdatedIso": "2026-12-30T16:35:28.460Z"
+  "lastUpdatedIso": "2026-12-30T16:45:38.219Z"
 }
