@@ -3,7 +3,7 @@
 ![Samapti Sinha Mahapatra Birthday Tribute Live Card](./assets/live-status-card.svg)
 
 <!-- STATUS_BADGE_START -->
-> **🎉 AAJ BIRTHDAY HAI!** Honoring **Samapti Sinha Mahapatra** (ZOOLOGY • PHYSICS WALLAH (PW)) · Dil se wishes: **3**
+> **🎉 AAJ BIRTHDAY HAI!** Honoring **Samapti Sinha Mahapatra** (ZOOLOGY • PHYSICS WALLAH (PW)) · Dil se wishes: **3** · Release: `v2026.12.31-birthday`
 <!-- STATUS_BADGE_END -->
 
 **[Live Website Kholo](https://abhirajarnav-tech.github.io/sampti-mam-birthday-2026/)** · **[Apni Wish Bhejo](https://github.com/ABHIRAJARNAV-tech/sampti-mam-birthday-2026/issues/new?template=birthday-wish.yml)** · **[PW Store](https://store.pw.live/pages/samapti-sinha-mam)** · **[YouTube](https://www.youtube.com/@samaptisinhamahapatra123)**
